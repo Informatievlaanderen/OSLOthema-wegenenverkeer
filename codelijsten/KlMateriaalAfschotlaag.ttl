@@ -7,3 +7,27 @@
 <https://www.w3.org/ns/adms#status> <https://wegenenverkeer.data.vlaanderen.be/id/concept/KlAdmsStatus/ingebruik>;
   skos:definition "De mogelijke materialen waaruit een afschotlaag is opgebouwd."@nl;
   skos:prefLabel "Materiaal afschotlaag"@nl.
+
+<https://wegenenverkeer.data.vlaanderen.be/id/concept/KlMateriaalAfschotlaag/beton> a skos:Concept;
+<https://www.w3.org/ns/adms#status> <https://wegenenverkeer.data.vlaanderen.be/id/concept/KlAdmsStatus/ingebruik>;
+  skos:definition "Afschotlaag uit beton, bijvoorbeeld hellings- of uitvullingsbeton."@nl;
+  skos:inScheme <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlMateriaalAfschotlaag>;
+  skos:notation "beton";
+  skos:prefLabel "beton"@nl;
+  skos:topConceptOf <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlMateriaalAfschotlaag> .
+
+<https://wegenenverkeer.data.vlaanderen.be/id/concept/KlMateriaalAfschotlaag/cementgebonden-mortel> a skos:Concept;
+<https://www.w3.org/ns/adms#status> <https://wegenenverkeer.data.vlaanderen.be/id/concept/KlAdmsStatus/ingebruik>;
+  skos:definition "Afschotlaag uit een mortel met cement als bindmiddel, bijvoorbeeld zandcement, cementchape of cementgebonden gietmortel."@nl;
+  skos:inScheme <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlMateriaalAfschotlaag>;
+  skos:notation "cementgebonden-mortel";
+  skos:prefLabel "cementgebonden-mortel"@nl;
+  skos:topConceptOf <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlMateriaalAfschotlaag> .
+
+<https://wegenenverkeer.data.vlaanderen.be/id/concept/KlMateriaalAfschotlaag/kunstharsgebonden-mortel> a skos:Concept;
+<https://www.w3.org/ns/adms#status> <https://wegenenverkeer.data.vlaanderen.be/id/concept/KlAdmsStatus/ingebruik>;
+  skos:definition "Afschotlaag uit een mortel met kunsthars als bindmiddel, bijvoorbeeld epoxy- of polyurethaanmortel."@nl;
+  skos:inScheme <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlMateriaalAfschotlaag>;
+  skos:notation "kunstharsgebonden-mortel";
+  skos:prefLabel "kunstharsgebonden-mortel"@nl;
+  skos:topConceptOf <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlMateriaalAfschotlaag> .

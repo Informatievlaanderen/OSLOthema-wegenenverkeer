@@ -25648,6 +25648,14 @@
   skos:prefLabel "IC Audio"@nl;
   skos:topConceptOf <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlLuidsprekerMerk> .
 
+<https://wegenenverkeer.data.vlaanderen.be/id/concept/KlLuidsprekerMerk/smartsd> a skos:Concept;
+<https://www.w3.org/ns/adms#status> <https://wegenenverkeer.data.vlaanderen.be/id/concept/KlAdmsStatus/ingebruik>;
+  skos:definition "SmartSD"@nl;
+  skos:inScheme <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlLuidsprekerMerk>;
+  skos:notation "smartsd";
+  skos:prefLabel "SmartSD"@nl;
+  skos:topConceptOf <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlLuidsprekerMerk> .
+
 <https://wegenenverkeer.data.vlaanderen.be/id/concept/KlLuidsprekerMerk/harman> a skos:Concept;
 <https://www.w3.org/ns/adms#status> <https://wegenenverkeer.data.vlaanderen.be/id/concept/KlAdmsStatus/ingebruik>;
   skos:definition "Harman"@nl;
@@ -25675,6 +25683,14 @@
   skos:inScheme <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlLuidsprekerModelnaam>;
   skos:notation "dk-30-t-en54-pg";
   skos:prefLabel "DK 30/T-EN54-PG"@nl;
+  skos:topConceptOf <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlLuidsprekerModelnaam> .
+
+<https://wegenenverkeer.data.vlaanderen.be/id/concept/KlLuidsprekerModelnaam/ts-441> a skos:Concept;
+<https://www.w3.org/ns/adms#status> <https://wegenenverkeer.data.vlaanderen.be/id/concept/KlAdmsStatus/ingebruik>;
+  skos:definition "Eenvoudige binnensirene."@nl;
+  skos:inScheme <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlLuidsprekerModelnaam>;
+  skos:notation "ts-441";
+  skos:prefLabel "TS-441"@nl;
   skos:topConceptOf <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlLuidsprekerModelnaam> .
 
 <https://wegenenverkeer.data.vlaanderen.be/id/concept/KlLuidsprekerModelnaam/abf-260-100w-pa6-v0> a skos:Concept;

@@ -7,3 +7,27 @@
 <https://www.w3.org/ns/adms#status> <https://wegenenverkeer.data.vlaanderen.be/id/concept/KlAdmsStatus/ingebruik>;
   skos:definition "De verschillende mogelijke types voor een afdekkingsinrichting."@nl;
   skos:prefLabel "Type afdekkingsrichting lijst"@nl.
+
+<https://wegenenverkeer.data.vlaanderen.be/id/concept/KlTypeAfdekkingsinrichting/vol-deksel> a skos:Concept;
+<https://www.w3.org/ns/adms#status> <https://wegenenverkeer.data.vlaanderen.be/id/concept/KlAdmsStatus/ingebruik>;
+  skos:definition "Deksel dat de putopening afdekt."@nl;
+  skos:inScheme <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlTypeAfdekkingsinrichting>;
+  skos:notation "vol-deksel";
+  skos:prefLabel "vol deksel"@nl;
+  skos:topConceptOf <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlTypeAfdekkingsinrichting> .
+
+<https://wegenenverkeer.data.vlaanderen.be/id/concept/KlTypeAfdekkingsinrichting/wegenisrooster> a skos:Concept;
+<https://www.w3.org/ns/adms#status> <https://wegenenverkeer.data.vlaanderen.be/id/concept/KlAdmsStatus/ingebruik>;
+  skos:definition "Rooster dat de putopening afdekt en geschikt is voor plaatsing in de wegenis."@nl;
+  skos:inScheme <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlTypeAfdekkingsinrichting>;
+  skos:notation "wegenisrooster";
+  skos:prefLabel "wegenisrooster"@nl;
+  skos:topConceptOf <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlTypeAfdekkingsinrichting> .
+
+<https://wegenenverkeer.data.vlaanderen.be/id/concept/KlTypeAfdekkingsinrichting/rioolmond> a skos:Concept;
+<https://www.w3.org/ns/adms#status> <https://wegenenverkeer.data.vlaanderen.be/id/concept/KlAdmsStatus/ingebruik>;
+  skos:definition "Afdekkingsinrichting die als hemelwaterinlaat dient en het hemelwater rechtstreeks in de inspectieput laat stromen."@nl;
+  skos:inScheme <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlTypeAfdekkingsinrichting>;
+  skos:notation "rioolmond";
+  skos:prefLabel "rioolmond"@nl;
+  skos:topConceptOf <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlTypeAfdekkingsinrichting> .

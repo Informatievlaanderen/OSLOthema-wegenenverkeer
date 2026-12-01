@@ -7,3 +7,27 @@
 <https://www.w3.org/ns/adms#status> <https://wegenenverkeer.data.vlaanderen.be/id/concept/KlAdmsStatus/ingebruik>;
   skos:definition "De lijst met de verschillende types van uitvoering van de (bescherm)buis van een stalen tre"@nl;
   skos:prefLabel "Buisuitvoering stalen trekstaaf"@nl.
+
+<https://wegenenverkeer.data.vlaanderen.be/id/concept/KlBuisUitvoeringStalenTrekstaaf/hdpe> a skos:Concept;
+<https://www.w3.org/ns/adms#status> <https://wegenenverkeer.data.vlaanderen.be/id/concept/KlAdmsStatus/ingebruik>;
+  skos:definition "HDPE"@nl;
+  skos:inScheme <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlBuisUitvoeringStalenTrekstaaf>;
+  skos:notation "hdpe";
+  skos:prefLabel "HDPE"@nl;
+  skos:topConceptOf <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlBuisUitvoeringStalenTrekstaaf> .
+
+<https://wegenenverkeer.data.vlaanderen.be/id/concept/KlBuisUitvoeringStalenTrekstaaf/pvc> a skos:Concept;
+<https://www.w3.org/ns/adms#status> <https://wegenenverkeer.data.vlaanderen.be/id/concept/KlAdmsStatus/ingebruik>;
+  skos:definition "PVC"@nl;
+  skos:inScheme <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlBuisUitvoeringStalenTrekstaaf>;
+  skos:notation "pvc";
+  skos:prefLabel "PVC"@nl;
+  skos:topConceptOf <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlBuisUitvoeringStalenTrekstaaf> .
+
+<https://wegenenverkeer.data.vlaanderen.be/id/concept/KlBuisUitvoeringStalenTrekstaaf/geen-buis> a skos:Concept;
+<https://www.w3.org/ns/adms#status> <https://wegenenverkeer.data.vlaanderen.be/id/concept/KlAdmsStatus/ingebruik>;
+  skos:definition "Geen buis"@nl;
+  skos:inScheme <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlBuisUitvoeringStalenTrekstaaf>;
+  skos:notation "geen-buis";
+  skos:prefLabel "geen buis"@nl;
+  skos:topConceptOf <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlBuisUitvoeringStalenTrekstaaf> .

@@ -6030,6 +6030,13 @@
   skos:definition "Lijst van merknamen voor badgelezer volgens de fabrikant."@nl;
   skos:prefLabel "Merknamen badgelezers"@nl.
 
+<https://wegenenverkeer.data.vlaanderen.be/id/concept/KlBadgelezerMerk/stid> a skos:Concept;
+<https://www.w3.org/ns/adms#status> <https://wegenenverkeer.data.vlaanderen.be/id/concept/KlAdmsStatus/ingebruik>;
+  skos:definition "STid"@nl;
+  skos:inScheme <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlBadgelezerMerk>;
+  skos:notation "stid";
+  skos:prefLabel "STid"@nl;
+  skos:topConceptOf <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlBadgelezerMerk> .
 
 <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlBadgelezerModelnaam> a skos:ConceptScheme;
 <https://www.w3.org/ns/adms#status> <https://wegenenverkeer.data.vlaanderen.be/id/concept/KlAdmsStatus/ingebruik>;

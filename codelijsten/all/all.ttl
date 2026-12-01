@@ -6043,6 +6043,13 @@
   skos:definition "Lijst van modelnamen voor badgelezers volgens de fabrikant."@nl;
   skos:prefLabel "Modelnamen badgelezers"@nl.
 
+<https://wegenenverkeer.data.vlaanderen.be/id/concept/KlBadgelezerModelnaam/architect-blue-card-qr-code> a skos:Concept;
+<https://www.w3.org/ns/adms#status> <https://wegenenverkeer.data.vlaanderen.be/id/concept/KlAdmsStatus/ingebruik>;
+  skos:definition "Architect Blue Card & QR Code"@nl;
+  skos:inScheme <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlBadgelezerModelnaam>;
+  skos:notation "architect-blue-card-qr-code";
+  skos:prefLabel "Architect Blue Card & QR Code"@nl;
+  skos:topConceptOf <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlBadgelezerModelnaam> .
 
 <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlBadgelezerProtocol> a skos:ConceptScheme;
 <https://www.w3.org/ns/adms#status> <https://wegenenverkeer.data.vlaanderen.be/id/concept/KlAdmsStatus/ingebruik>;

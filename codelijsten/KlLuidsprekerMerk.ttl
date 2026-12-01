@@ -16,6 +16,14 @@
   skos:prefLabel "IC Audio"@nl;
   skos:topConceptOf <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlLuidsprekerMerk> .
 
+<https://wegenenverkeer.data.vlaanderen.be/id/concept/KlLuidsprekerMerk/smartsd> a skos:Concept;
+<https://www.w3.org/ns/adms#status> <https://wegenenverkeer.data.vlaanderen.be/id/concept/KlAdmsStatus/ingebruik>;
+  skos:definition "SmartSD"@nl;
+  skos:inScheme <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlLuidsprekerMerk>;
+  skos:notation "smartsd";
+  skos:prefLabel "SmartSD"@nl;
+  skos:topConceptOf <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlLuidsprekerMerk> .
+
 <https://wegenenverkeer.data.vlaanderen.be/id/concept/KlLuidsprekerMerk/harman> a skos:Concept;
 <https://www.w3.org/ns/adms#status> <https://wegenenverkeer.data.vlaanderen.be/id/concept/KlAdmsStatus/ingebruik>;
   skos:definition "Harman"@nl;

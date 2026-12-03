@@ -8,16 +8,8 @@
   skos:definition "Het merk van de luidspreker."@nl;
   skos:prefLabel "Luidspreker merk"@nl.
 
-<https://wegenenverkeer.data.vlaanderen.be/id/concept/KlLuidsprekerMerk/ic-audio> a skos:Concept;
-<https://www.w3.org/ns/adms#status> <https://wegenenverkeer.data.vlaanderen.be/id/concept/KlAdmsStatus/ingebruik>;
-  skos:definition "IC Audio"@nl;
-  skos:inScheme <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlLuidsprekerMerk>;
-  skos:notation "ic-audio";
-  skos:prefLabel "IC Audio"@nl;
-  skos:topConceptOf <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlLuidsprekerMerk> .
-
 <https://wegenenverkeer.data.vlaanderen.be/id/concept/KlLuidsprekerMerk/smartsd> a skos:Concept;
-<https://www.w3.org/ns/adms#status> <https://wegenenverkeer.data.vlaanderen.be/id/concept/KlAdmsStatus/ingebruik>;
+<https://www.w3.org/ns/adms#status> <https://wegenenverkeer.data.vlaanderen.be/id/concept/KlAdmsStatus/verwijderd>;
   skos:definition "SmartSD"@nl;
   skos:inScheme <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlLuidsprekerMerk>;
   skos:notation "smartsd";
@@ -30,4 +22,28 @@
   skos:inScheme <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlLuidsprekerMerk>;
   skos:notation "harman";
   skos:prefLabel "Harman"@nl;
+  skos:topConceptOf <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlLuidsprekerMerk> .
+
+<https://wegenenverkeer.data.vlaanderen.be/id/concept/KlLuidsprekerMerk/ic-audio> a skos:Concept;
+<https://www.w3.org/ns/adms#status> <https://wegenenverkeer.data.vlaanderen.be/id/concept/KlAdmsStatus/ingebruik>;
+  skos:definition "IC Audio"@nl;
+  skos:inScheme <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlLuidsprekerMerk>;
+  skos:notation "ic-audio";
+  skos:prefLabel "IC Audio"@nl;
+  skos:topConceptOf <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlLuidsprekerMerk> .
+
+<https://wegenenverkeer.data.vlaanderen.be/id/concept/KlLuidsprekerMerk/csag> a skos:Concept;
+<https://www.w3.org/ns/adms#status> <https://wegenenverkeer.data.vlaanderen.be/id/concept/KlAdmsStatus/ingebruik>;
+  skos:definition "CSAG"@nl;
+  skos:inScheme <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlLuidsprekerMerk>;
+  skos:notation "csag";
+  skos:prefLabel "CSAG"@nl;
+  skos:topConceptOf <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlLuidsprekerMerk> .
+
+<https://wegenenverkeer.data.vlaanderen.be/id/concept/KlLuidsprekerMerk/inim> a skos:Concept;
+<https://www.w3.org/ns/adms#status> <https://wegenenverkeer.data.vlaanderen.be/id/concept/KlAdmsStatus/ingebruik>;
+  skos:definition "inim"@nl;
+  skos:inScheme <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlLuidsprekerMerk>;
+  skos:notation "inim";
+  skos:prefLabel "Inim"@nl;
   skos:topConceptOf <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlLuidsprekerMerk> .

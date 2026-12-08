@@ -25,14 +25,15 @@
     <link rel="apple-touch-icon" sizes="152x152" href="https://data.vlaanderen.be/assets/favicon/icons/icon-highres-precomposed.png"/>
 
 
-    {% set name = metadata.title|lower|replace(' ', '-') %} 
-  <title>{{ metadata.title }}</title>
+    {% set name = data.metadata.title|lower|replace(' ', '-') %}
+  <title>{{ data.metadata.title }}</title>
+  <script src="https://prod.widgets.burgerprofiel.vlaanderen.be/api/v1/node_modules/@govflanders/vl-widget-polyfill/dist/index.js"></script>
   </head>
 
 <body>
   <div style="min-height:44px;;" id="vlaanderen-header">
     <!-- insert your global header here -->
-    <script type="text/javascript" src="https://widgets.vlaanderen.be/widget/live/5ecf33a0a922428cb9d944c55362ed15"></script>
+    <script src="https://prod.widgets.burgerprofiel.vlaanderen.be/api/v1/widget/b0dae312-e7a6-4612-978a-f0e3b2d975bf/embed"></script>
     <!-- end global header-->
   </div>
 
@@ -48,73 +49,132 @@
         <div class="vl-layout vl-layout--wide">
           <div class="vl-grid u-hr">
             <div class="vl-col--9-12 vl-col--1-1--s">
-              <h1 class="vl-title--h1">{{ metadata.title }}</h1>
+              {% if data.metadata.autotranslate %}
+                <div class="disclaimer">
+                  <p>Dit document is een vertaling van het {{ data.metadata.primaryLanguage }} naar het Nederlands.</p>
+                </div>
+              {% endif %}
+              <div class="head" role="contentinfo" id="respecHeader">
+                <h1 class="vl-title--h1 title p-name" property="dcterms:title" id="title">{{ data.metadata.title }}</h1>
 
-              <div class="head" role="status" id="status">
-			  
-	
-              <dl>
-              <dt>Status</dt><dd><a href="{{metadata.status}}">{{metadata.status}}</a></dd>
-              <dt>Uitgegeven op</dt><dd>{{metadata.issued}}</dd>
-              <dt>Deze versie</dt><dd><a href="{{metadata.navigation.self}}">{{metadata.navigation.self}}</a></dd>
-			   <dt>Release notes deze versie</dt><dd><a href="/doc/implementatiemodel/master/html/ReleaseNotes.html" target="_blank">Release notes</a></dd>
-              {% if metadata.navigation.next %}
-              <dt>Volgende versie</dt><dd><a href="{{metadata.navigation.next}}">{{metadata.navigation.next}}</a></dd>
-              {% endif %}
-              {% if metadata.navigation.prev %}
-              <dt>Vorige versie</dt><dd><a href="{{metadata.navigation.prev}}">{{metadata.navigation.prev}}</a></dd>
-              {% endif %}
-              </dl>
-		
-			   <!--
-			<dl>
-			  <dt>Uitgegeven op</dt> " " {{metadata.issued}}
-              <dt></dt><dd><a href="{{metadata.status}}">Status</a></dd>
-    
-              <dt></dt><dd><a href="{{metadata.navigation.self}}">Deze versie</a></dd>
-			  <dt></dt><dd><a href="/doc/implementatiemodel/master/html/ReleaseNotes.zip" target="_blank">Release notes deze versie</a></dd>
-              {% if metadata.navigation.next %}
-              <dt>Volgende versie</dt><dd><a href="{{metadata.navigation.next}}">Volgende versie</a></dd>
-              {% endif %}
-              {% if metadata.navigation.prev %}
-              <dt></dt><dd><a href="{{metadata.navigation.prev}}">Vorige versie</a></dd>
-              {% endif %}
-            </dl>
-			   -->
+                <div class="head">
+                  <dl>
+                    <dt>Status</dt>
+                    <dd>
+                      <a href="{{ data.metadata.status }}">{{ data.metadata.statuslabel }}</a>
+                    </dd>
+                    <dt>Uitgegeven op</dt>
+                    <dd>{{ data.metadata.issued }}</dd>
+                    <dt>Deze versie</dt>
+                    <dd>
+                      <a href="{{ data.metadata.navigation.self }}">{{ data.metadata.navigation.self }}</a>
+                    </dd>
+                    <dt>Release notes deze versie</dt>
+                    <dd>
+                      <a href="/doc/implementatiemodel/master/html/ReleaseNotes.html" target="_blank">Release notes</a>
+                    </dd>
+                    {% if data.metadata.navigation.next %}
+                      <dt>Volgende versie</dt>
+                      <dd>
+                        <a href="{{ data.metadata.navigation.next }}">{{ data.metadata.navigation.next }}</a>
+                      </dd>
+                    {% endif %}
+                    {% if data.metadata.navigation.prev %}
+                      <dt>Vorige versie</dt>
+                      <dd>
+                        <a href="{{ data.metadata.navigation.prev }}">{{ data.metadata.navigation.prev }}</a>
+                      </dd>
+                    {% endif %}
+                  </dl>
+                </div>
+
+                <dl>
+                  {% if ( ( data.stakeholders.authors | length > 0) ) %}
+                    <dt>Auteurs</dt>
+                  {% endif %}
+                  {% set sortedAuthors = (data.stakeholders.authors | sort(attribute='lastName')) %}
+                  {% for author in sortedAuthors %}
+                    <dd inlist="" rel="foaf:maker" class="p-author h-card vcard">
+                      <span typeof="foaf:Person">
+                        <span class="p-name fn" property="foaf:lastName">{{ author.lastName }}</span>,
+                        <span class="p-name fn" property="foaf:firstName">{{ author.firstName }}</span>
+                        {% if author.affiliation.homepage and author.affiliation.affiliationName %}
+                          - <a href="{{ author.affiliation.homepage }}" class="p-org org h-org h-card" rel="foaf:workplaceHomepage">{{ author.affiliation.affiliationName }}</a>
+                        {% elif author.affiliation.affiliationName %}
+                          - <span class="p-org org h-org h-card">{{ author.affiliation.affiliationName }}</span>
+                        {% endif %}
+                      </span>
+                    </dd>
+                  {% endfor %}
+
+                  {% if ( ( data.stakeholders.editors | length > 0) ) %}
+                    <dt>Editors</dt>
+                  {% endif %}
+                  {% set sortedEditors = (data.stakeholders.editors | sort(attribute='lastName')) %}
+                  {% for editor in sortedEditors %}
+                    <dd inlist="" rel="foaf:maker" class="p-author h-card vcard">
+                      <span typeof="foaf:Person">
+                        <span class="p-name fn" property="foaf:lastName">{{ editor.lastName }}</span>,
+                        <span class="p-name fn" property="foaf:firstName">{{ editor.firstName }}</span>
+                        {% if editor.affiliation.homepage and editor.affiliation.affiliationName %}
+                          - <a href="{{ editor.affiliation.homepage }}" class="p-org org h-org h-card" rel="foaf:workplaceHomepage">{{ editor.affiliation.affiliationName }}</a>
+                        {% elif editor.affiliation.affiliationName %}
+                          - <span class="p-org org h-org h-card">{{ editor.affiliation.affiliationName }}</span>
+                        {% endif %}
+                      </span>
+                    </dd>
+                  {% endfor %}
+
+                  {% if ( ( data.stakeholders.contributors | length > 0) ) %}
+                    <dt>Medewerkers</dt>
+                  {% endif %}
+                  {% set sortedContributors = (data.stakeholders.contributors | sort(attribute='lastName')) %}
+                  {% for contributor in sortedContributors %}
+                    <dd inlist="" rel="foaf:maker" class="p-author h-card vcard">
+                      <span typeof="foaf:Person">
+                        <span class="p-name fn" property="foaf:lastName">{{ contributor.lastName }}</span>,
+                        <span class="p-name fn" property="foaf:firstName">{{ contributor.firstName }}</span>
+                        {% if contributor.affiliation.homepage and contributor.affiliation.affiliationName %}
+                          - <a href="{{ contributor.affiliation.homepage }}" class="p-org org h-org h-card" rel="foaf:workplaceHomepage">{{ contributor.affiliation.affiliationName }}</a>
+                        {% elif contributor.affiliation.affiliationName %}
+                          - <span class="p-org org h-org h-card">{{ contributor.affiliation.affiliationName }}</span>
+                        {% endif %}
+                      </span>
+                    </dd>
+                  {% endfor %}
+                </dl>
+
+                {% block metainfo %}
+                  <div class="head" role="metainfo" id="metainfo">
+                    <dl>
+                      <dt>Brondata</dt>
+                      <dd>
+                        <a href="{{ data.metadata.repositoryurl }}">{{ data.metadata.repositoryurl }}</a>
+                      </dd>
+                      <dt>Changelog</dt>
+                      <dd>
+                        <a href="{{ data.metadata.changelogurl }}">{{ data.metadata.changelogurl }}</a>
+                      </dd>
+                      <dt>Opmerkingen en feedback</dt>
+                      <dd>
+                        <a href="{{ data.metadata.feedbackurl }}">{{ data.metadata.feedbackurl }}</a>
+                      </dd>
+                      <dt>Standaardenregister</dt>
+                      <dd>
+                        <a href="{{ data.metadata.standaardregisterurl }}">{{ data.metadata.standaardregisterurl }}</a>
+                      </dd>
+                      {% if data.metadata.dependencies %}
+                        <dt>Afhankelijkheden</dt>
+                        <dd>
+                          {% for dep in data.metadata.dependencies %}
+                            <a href="{{ dep.packageurl }}">{{ dep.packagelabel }}</a>
+                          {% endfor %}
+                        </dd>
+                      {% endif %}
+                    </dl>
+                  </div>
+                {% endblock %}
               </div>
-
-              <div class="head" role="metainfo" id="metainfo">
-			  
-			  
-              <dl>
-              <dt>Brondata</dt><dd><a href="{{metadata.repositoryurl}}">{{metadata.repositoryurl}}</a></dd>
-              <dt>Changelog</dt><dd><a href="{{metadata.changelogurl}}">{{metadata.changelogurl}}</a></dd>        
-              <dt>Standaardenregister</dt><dd><a href="{{metadata.standaardregisterurl}}">{{metadata.standaardregisterurl}}</a></dd>
-
-              <dt>Afhankelijkheden</dt><dd>
-                {% for dep in metadata.dependencies %}
-		<a href="{{ dep.packageurl }}">{{ dep.packagelabel }}</a>
-                {% endfor %}
-		</dd>
-              </dl>
-			   
-			  <!--
-			   <dl>
-              <dt></dt><dd><a href="{{metadata.repositoryurl}}">Brondata</a></dd>
-              <dt></dt><dd><a href="{{metadata.changelogurl}}">Changelog</a></dd>          
-              <dt></dt><dd><a href="{{metadata.standaardregisterurl}}">Standaardenregister</a></dd>
-
-              <dt>Afhankelijkheden</dt><dd>
-                {% for dep in metadata.dependencies %}
-					<a href="{{ dep.packageurl }}">{{ dep.packagelabel }}</a>
-                {% endfor %}
-					</dd>
-              </dl>
-			  -->
-			  
-              </div>
-
-
             </div>
           </div>
         </div>
@@ -124,37 +184,40 @@
     <div id="main" itemprop="mainContentOfPage" role="main" tabindex="-1" class="vl-main-content">
       <div class="vl-layout vl-layout--wide">
         <div class="vl-grid">
-          <div class="vl-col--8-12 vl-col--12-12--s">
+          <div class="vl-col--9-12 vl-col--12-12--s">
             <div class="vl-region" id="introduction">
               <div class="vl-introduction vl-typography">
-              {% block introduction %}
-                <p>Dit document beschrijft een <strong>implementatiemodel</strong>, in dit geval <strong>{{ metadata.title }}</strong>.
-                Een implementatiemodel is een toepassing van vocabularia voor een concreet doel.
-                Het beschrijft in alle detail (zoals kardinaliteiten, codelijsten, datatypes, ...) de gewenste datastructuur.
-                </p>
-              {% endblock %}
+                {% block introduction %}
+                  <p>
+                    Dit document beschrijft een
+                    <strong>implementatiemodel</strong>, in dit geval
+                    <strong>{{ data.metadata.title }}</strong>.
+                    Dit implementatiemodel beantwoordt de vraag over hoe het corresponderende domeinmodel in de praktijk kan toegepast
+                    worden. Daarbij worden de beperkingen (kardinaliteit, codelijsten) toegelicht en de overeenkomstige (RDF) termen
+                    opgelijst.
+                  </p>
+                {% endblock %}
               </div>
             </div>
 
             <div class="vl-region vl-region--no-space-top vl-typography" id="summary">
-                <h2 class="vl-title--h2" aria-level="1" role="heading" id="h2_sotd">Samenvatting</h2>
-                {% block summary %} 
-                  {% if metadata.description %} 
-                    {{ metadata.description[language] }}
-                  {% endif %} 
-                {% endblock %}
+              <h2 class="vl-title--h2" aria-level="1" role="heading" id="h2_sotd">Samenvatting</h2>
+              {% block summary %}
+                {% if data.metadata.description %}
+                  {{ data.metadata.description[language] }}
+                {% endif %}
+              {% endblock %}
             </div>
 
             <div class="vl-region vl-region--no-space-top vl-typography" id="status">
               <section class="introductory" id="sotd" typeof="bibo:Chapter" resource="#ref" rel="bibo:Chapter">
                 <h2 class="vl-title--h2" aria-level="1" role="heading" id="h2_sotd">Status van dit document</h2>
                 {% block status %}
-                <p>
-                  Dit implementatiemodel <a href="{{metadata.status }}">{{ metadata.statuslabel }}</a> werd uitgegeven op {{ metadata.issued }}.
-	        </p><p>
-                  Informatie over het gevolgde proces en de beslissingen om tot deze specificatie te komen zijn beschikbaar in het 
-                  <a href="{{metadata.standaardregisterurl}}">standaardenregister<a>.
-                </p>
+                  <p>
+                    Dit implementatiemodel heeft status
+                    <a href="{{ data.metadata.status }}">{{ data.metadata.statuslabel }}</a>
+                    en werd uitgegeven op {{ data.metadata.issued }}.
+                  </p>
                 {% endblock %}
               </section>
             </div>
@@ -162,367 +225,579 @@
             <div class="vl-region vl-region--no-space-top vl-typography" id="license">
               <h2 class="vl-title--h2">Licentie</h2>
               {% block license %}
-              <p><span rel="dct:type" property="dct:title" href="http://purl.org/dc/dcmitype/Text" xmlns:dct="http://purl.org/dc/terms/">Deze specificatie</span> van <a rel="cc:attributionURL" property="cc:attributionName" href="http://vlaanderen.be/informatievlaanderen" xmlns:cc="http://creativecommons.org/ns#">Informatie Vlaanderen</a> is gepubliceerd onder de <a href="{{ metadata.license }}" rel="license">"Modellicentie Gratis Hergebruik - v1.0"</a>.</p>
+                <p>
+                  <span rel="dct:type" property="dct:title" href="http://purl.org/dc/dcmitype/Text" xmlns:dct="http://purl.org/dc/terms/">
+                    Deze specificatie</span>
+                  van
+                  <a rel="cc:attributionURL" property="cc:attributionName" href="https://data.vlaanderen.be/id/organisatie/OVO002949" xmlns:cc="http://creativecommons.org/ns#">Digitaal Vlaanderen</a>
+                  is gepubliceerd onder de
+                  <a href="https://data.vlaanderen.be/id/licentie/modellicentie-gratis-hergebruik/v1.0" rel="license">"Modellicentie Gratis Hergebruik - v1.0"</a>.
+                </p>
               {% endblock %}
             </div>
+
             <div class="vl-region vl-region--no-space-top vl-typography" id="conformance">
               <h2 class="vl-title--h2" id="conformance" aria-level="1" role="heading">Conformiteit</h2>
               {% block conformance %}
-              <p>De conformiteit voor implementatiemodellen is <a href="/doc/begeleidend/implementatiemodellen/conformiteit">hier</a> te vinden.</p>
+                <p>De conformiteit voor implementatiemodel is
+                  <a href="/doc/begeleidend/implementatiemodellen/conformiteit">hier</a>
+                  te vinden.
+                </p>
               {% endblock %}
             </div>
+
             <div class="vl-region vl-region--no-space-top" id="overview">
               <h2 class="vl-title--h2">Overzicht</h2>
+              {% if data.metadata.autotranslate %}
+                <div class="disclaimer">
+                  <p>Dit document is een vertaling van het {{ data.metadata.primaryLanguage }} naar het Nederlands.</p>
+                  <br>
+                </div>
+              {% endif %}
               <div class="vl-grid">
                 <div class="vl-col--9-12 vl-col--1-1--s vl-typography">
-                  {% if ( ( classes | length > 0)   ) %}
-                  <div class="vl-region vl-region--no-space-top">
-                    <p>In dit document wordt correct gebruik van de volgende entiteiten toegelicht:
-                      <br />
-                      |
-                      {%- for class in classes |sort(attribute=sortattr) %}
-                      <a href="#{{ class.name }}">{{ class.label[language] }}</a> |
-                      {%- endfor %}
-                    </p>
-                  </div>
+                  {% if ( ( data.classes | length > 0) ) %}
+                    <div class="vl-region vl-region--no-space-top">
+                      <p>In dit document wordt correct gebruik van de volgende entiteiten toegelicht: <br/> |
+                        {%- for entity in data.classes %}
+                          {% if entity.applicationProfileLabel[language] %}
+                            <a href="#{{ entity.applicationProfileLabel[language] | generateAnchorTag() }}">{{ entity.applicationProfileLabel[language] }}</a> |
+                          {% endif %}
+                        {%- endfor %}
+                      </p>
+                    </div>
                   {% endif %}
-                  {% if ( ( datatypes | length ) > 0 ) %}
-                  <div class="vl-region vl-region--no-space-top">
-                    <p> In dit document worden de volgende datatypes toegelicht:
-                      <br />
-                      |
-                      {%- for datatype in datatypes |sort(attribute=sortattr) %}
-                      <a href="#{{ datatype.name }}">{{ datatype.label[language] }}</a> |
-                      {%- endfor %}
-                    </p>
-                  </div>
+                  {% if ( ( data.dataTypes | length ) > 0 ) %}
+                    <div class="vl-region vl-region--no-space-top">
+                      <p>
+                        In dit document worden de volgende datatypes toegelicht: <br/> |
+                        {%- for dataType in data.dataTypes %}
+                          {% if dataType.applicationProfileLabel[language] %}
+                            <a href="#{{ dataType.applicationProfileLabel[language] | generateAnchorTag() }}">{{ dataType.applicationProfileLabel[language] }}</a> |
+                          {% endif %}
+                        {%- endfor %}
+                      </p>
+                    </div>
                   {% endif %}
                 </div>
               </div>
             </div>
 
             <div class="vl-region vl-region--no-space-top">
-              <a href="{{ documentroot }}/html/overview.jpg" target="_blank">
-                 <img src="{{ documentroot }}/html/overview.jpg" />
-              </a>
               {% block images %}
+                <a href="{{ data.metadata.documentroot }}/html/overview.jpg" target="_blank">
+                  <img src="{{ data.metadata.documentroot }}/html/overview.jpg"/>
+                </a>
               {% endblock %}
             </div>
+
             <div class="vl-region vl-region--no-space-top">
               <h2 class="vl-title--h2">Entiteiten</h2>
-            </div>
-            {% for entity in classes | sort(attribute=sortattr) %}
-              <div class="vl-region vl-region--no-space-top">
-              <h3 class="vl-title--h3" id="{{ entity.name }}"><a href="{{ entity.uri }}" class="js-vl-tooltip" data-vl-tooltip-content="{{ entity.uri }}" data-vl-tooltip-placement="right">{{ entity.label[language] }}</a></h3>
-                <div class="vl-region vl-region--no-space-top">
-                  <dl>
-                    <dt>Beschrijving</dt><dd>{{ entity.description[language] }}</dd>
-                    {% if entity.usage[language] %}
-                    <dt>Gebruik</dt><dd>{{ entity.usage[language] | safe }}</dd>
-                    {% endif %}
-		    {% if ((entity.parents | length) > 0 ) %} 
-		    <dt>Subklasse van <dt><dd>
-                        {%- for parent in entity['parents'] %}
-                        <a href="{{ parent.scoped_uri}}">{{ parent.label }}</a>{% if not loop.last %}, {% endif %}
-                    	{%- endfor %}
-		   </dd>
-                    {% endif %}
-                    <dt>Eigenschappen</dt>
-		    {% if ((entity.properties | length) > 0 ) %} 
-                    <dd>Voor deze entiteit zijn de volgende eigenschappen gedefinieerd:
-                    {%- for prop in entity['properties'] | sort(attribute=sortattr) %}
-                      <a href="#{{ (entity.name ~ ':' ~ prop.name) | urlencode }}">{{ prop.label[language] }}</a>{% if not loop.last %}, {% endif %}
-                    {%- endfor %}.</dd>
-                    {% else %}
-                    <dd>Voor deze entiteit zijn geen eigenschappen gedefinieerd.</dd>
-                    {% endif %}
-                  </dl>
-                </div>
-		{% if ((entity.properties | length) > 0 ) %} 
-                <div class="vl-u-table-overflow">
-                  <table class="vl-data-table">
-                    <thead>
-                      <tr class="vl-data-table__header">
-                        <th class="vl-data-table__header-title vl-data-table__header-title-active">Eigenschap</th>
-                        <th class="vl-data-table__header-title">Verwacht Type</th>
-                        <th class="vl-data-table__header-title">Kardinaliteit</th>
-                        <th class="vl-data-table__header-title">Beschrijving</th>
-                        <th class="vl-data-table__header-title">Gebruik</th>
-                        <th class="vl-data-table__header-title">Keuzelijst</th>
-                      </tr>
-                    </thead>
-
-                    <tbody class="supertype">
-                    {% for prop in entity['properties'] | sort(attribute=sortattr) %}
-                      <tr id="{{ (entity.name ~ ':' ~ prop.name) | urlencode }}" typeof="rdfs:Property" resource="{{ prop.uri }}">
-                        <td>
-                          <code property="rdfs:label">
-                            <a href="{{ prop.uri }}" class="js-vl-tooltip" data-vl-tooltip-content="{{ prop.uri }}" data-vl-tooltip-placement="right">
-                            {{ prop.label[language] }}</a>
-                          </code>
-                        </td>
-                        <td>
-                          {% for range in prop.scopedrange %}
-			    {% if range['range_uri'] == range['range_puri'] %} 
-			    <a href="{{ range['range_uri'] }}" class="js-vl-tooltip" data-vl-tooltip-content="{{ range['range_puri'] }}" data-vl-tooltip-placement="right">{{ range['range_label'][language] }}</a>
-                            {% else %}
-			    <a href="{{ range['range_uri'] }}" data-placement="right">{{ range['range_label'][language] }}</a>
-			    {% endif %}
-                          {% endfor %}
-                        </td>
-                        <td>{{ prop.cardinality }}</td>
-                        <td property="rdfs:comment">{{ prop.description[language] }}</td>
-                        <td property="vann:usageNote">{{ prop.usage[language] | safe }}</td>
-                        <td>{% if prop['codelist_uri'] %}<a href="{{ prop['codelist_uri'] }}">Link</a>{% endif %}</td>
-                      </tr>
-                    {% endfor %}
-                    </tbody>
-                  </table>
-                </div>
-      			  {% endif %}
-            </div>
-            {% endfor %}
-
-            {% if datatypes %}
-            <div class="vl-region vl-region--no-space-top">
-              <h2 class="vl-title--h2">Datatypes</h2>
-            </div>
-            {% for entity in datatypes | sort(attribute=sortattr)%}
-            <div class="vl-region vl-region--no-space-top">
-              {% if entity.scopeduri %}
-              <h3 class="vl-title--h3" id="{{ entity.name }}"><a href="{{ entity.scopeduri }}" class="js-vl-tooltip" data-vl-tooltip-content="{{ entity.uri }}" data-vl-tooltip-placement="right">{{ entity.label[language] }}</a></h3>
-	      {% else %}
-              <h3 class="vl-title--h3" id="{{ entity.name }}"><a href="{{ entity.uri }}" class="js-vl-tooltip" data-vl-tooltip-content="{{ entity.uri }}" data-vl-tooltip-placement="right">{{ entity.label[language] }}</a></h3>
-	      {% endif %}
-                <div class="vl-region vl-region--no-space-top">
-                  <dl>
-                    <dt>Beschrijving</dt><dd>{{ entity.description[language] }}</dd>
-                    {% if entity.usage[language] %}
-                    <dt>Gebruik</dt><dd>{{ entity.usage[language] | safe }}</dd>
-                    {% endif %}
-		    {% if ((entity.parents | length) > 0 ) %} 
-		    <dt>Subklasse van <dt><dd>
-                        {%- for parent in entity['parents'] %}
-                        <a href="{{ parent.scoped_uri}}">{{ parent.label }}</a>{% if not loop.last %}, {% endif %}
-                    	{%- endfor %}
-		   </dd>
-                    {% endif %}
-                    <dt>Eigenschappen</dt>
-		    {% if ((entity.properties | length) > 0 ) %} 
-                    <dd>Voor dit datatype zijn de volgende eigenschappen gedefinieerd:
-                    {%- for prop in entity['properties'] | sort(attribute=sortattr) %}
-                      <a href="#{{ (entity.name ~ ':' ~ prop.name) | urlencode }}">{{ prop.label[language] }}</a>{% if not loop.last %}, {% endif %}
-                    {%- endfor %}.</dd>
-                    {% else %}
-                    <dd>Voor dit datatype zijn geen eigenschappen gedefinieerd.</dd>
-                    {% endif %}
-                  </dl>
-                </div>
-		{% if ((entity.properties | length) > 0 ) %} 
-                <div class="vl-u-table-overflow">
-                  <table class="vl-data-table">
-                    <thead>
-                      <tr class="vl-data-table__header">
-                        <th class="vl-data-table__header-title vl-data-table__header-title-active">Eigenschap</th>
-                        <th class="vl-data-table__header-title">Verwacht Type</th>
-                        <th class="vl-data-table__header-title">Kardinaliteit</th>
-                        <th class="vl-data-table__header-title">Beschrijving</th>
-                        <th class="vl-data-table__header-title">Gebruik</th>
-                        <th class="vl-data-table__header-title">Keuzelijst</th>
-                      </tr>
-                    </thead>
-
-                    <tbody class="supertype">
-                      {% for prop in entity['properties'] | sort(attribute=sortattr) %}
-                      <tr id="{{ (entity.name ~ ':' ~ prop.name ) | urlencode }}" typeof="rdfs:Property" resource="{{ prop.uri }}">
-                        <td>
-                          <code property="rdfs:label">
-                            <a href="{{ prop.uri }}" class="js-vl-tooltip" data-vl-tooltip-content="{{ prop.uri }}" data-vl-tooltip-placement="right">{{ prop.label[language] }}</a>
-                          </code>
-                        </td>
-                        <td>
-                          {% for range in prop.scopedrange %}
-			    {% if range['range_uri'] == range['range_puri'] %} 
-			    <a href="{{ range['range_uri'] }}" class="js-vl-tooltip" data-vl-tooltip-content="{{ range['range_puri'] }}" data-vl-tooltip-placement="right">{{ range['range_label'][language] }}</a>
-                            {% else %}
-			    <a href="{{ range['range_uri'] }}" data-placement="right">{{ range['range_label'][language] }}</a>
-			    {% endif %}
-                          {% endfor %}
-                        </td>
-                        <td>{{ prop['cardinality'] }}</td>
-                        <td property="rdfs:comment">{{ prop.description[language] }}</td>
-                        <td property="vann:usageNote">{{ prop.usage[language] | safe }}</td>
-                        <td>{% if prop['codelist_uri'] %}<a href="{{ prop['codelist_uri'] }}">Link</a>{% endif %}</td>
-                      </tr>
-                      {% endfor %}
-                    </tbody>
-                  </table>
-                </div>
+              {% for entity in data.classes %}
+                {% if entity.applicationProfileLabel[language] %}
+                  {% set entitylabel = entity.applicationProfileLabel[language] %}
+                {% else %}
+                  {% set entitylabel = "ERROR" %}
                 {% endif %}
-            </div>
-            {% endfor %}
-            {% endif %}
-			<div class="vl-region vl-region--no-space-top" id="sqlite">
-                <h2 class="vl-title--h2" aria-level="1" role="heading" id="h2_sotd">SQLite download</h2>
-
-                {% block sqlite %}
-			<p>Een herbruikbare SQLite database van alle implementatiemodellen is terug te vinden op: <a href="https://wegenenverkeer.data.vlaanderen.be/doc/implementatiemodel/master/html/OTL.db" target="_blank">SQLite download</a></p>
-
-		
-                {% endblock %}
-            </div>
-			
-			<!--
-            <div class="vl-region vl-region--no-space-top" id="jsonld">
-                <h2 class="vl-title--h2" aria-level="1" role="heading" id="h2_sotd">JSON-LD context</h2>
-                (niet normatief)
-                {% block jsonld %}
-                <p>Een herbruikbare JSON-LD context definitie voor dit implementatiemodel is terug te vinden op: <a href="{{ documentroot }}/context/{{ metadata.filename }}.jsonld" target="_blank">{{ documentroot }}/context/{{ metadata.filename }}.jsonld</a></p>
-                {% endblock %}
-            </div>
-            <div class="vl-region vl-region--no-space-top" id="shacl">
-                <h2 class="vl-title--h2" aria-level="1" role="heading" id="h2_sotd">SHACL template</h2>
-                (niet normatief)
-                {% block shacl%}
-                <p>Een herbruikbare SHACL template definitie voor dit implementatiemodel is terug te vinden op: <a href="{{ documentroot }}/shacl/{{ metadata.filename }}-SHACL.ttl" target="_blank">{{ documentroot }}/context/{{ metadata.filename }}-SHACL.ttl</a></p>
-                {% endblock %}
-            </div>
-			-->
-			
-			<div class="vl-region vl-region--no-space-top" id="auteursenmedewerkers">
-                <h2 class="vl-title--h2" aria-level="1" role="heading" id="h2_sotd">Auteurs en medewerkers</h2>
-			</div>  
-			
-			<div class="head" role="contentinfo" id="respecHeader">
-                <dl>
-                         {% for role, contributors in (contributors | default([], true) | groupby("role")) %}
-                          {% if role == "A" %}
-                            {% set authors = contributors|sort(attribute='last_name') %}
-                        {% if authors %}
-                          <dt>Auteurs</dt>
-                          {% for author in authors %}
-                          <dd inlist="" rel="foaf:maker" class="p-author h-card vcard">
-                              <span typeof="foaf:Person">
-                              <span class="p-name fn" property="foaf:lastName">{{ author.last_name }}</span>,
-                              <span class="p-name fn" property="foaf:firstName">{{ author.first_name }}</span>
-                              {% if author.affiliation.website and author.affiliation.name %}
-                              - <a href="{{ author.affiliation.website }}" class="p-org org h-org h-card" rel="foaf:workplaceHomepage">{{ author.affiliation.name }}</a>
-                              {% elif author.affiliation.name %}
-                              - <span class="p-org org h-org h-card">{{ author.affiliation.name }}</span>
-                              {% endif %}
-                							{% if author.email %}
-                               - <span class="ed_mailto"><a href="mailto:{{ author.email }}" rel="foaf:mbox" class="u-email email">{{ author.email }}</a></span>
-                              {% endif %}
-                              </span>
-                          </dd>
-                          {% endfor %}
+                <div class="vl-region vl-region--no-space-top">
+                  <h3 class="vl-title--h3" id="{{ entity.id }}">
+                    <a href="{{ entity.id }}" class="js-vl-tooltip" data-vl-tooltip-content="{{ entity.id }}" id="{{ entitylabel | generateAnchorTag() }}" data-vl-tooltip-placement="right">{{ entitylabel }}</a>
+                  </h3>
+                  <div class="vl-region vl-region--no-space-top">
+                    <dl>
+                      <dt>Beschrijving</dt>
+                      <dd>
+                        {% if entity.applicationProfileDefinition[language] %}
+                          {{ entity.applicationProfileDefinition[language] }}
                         {% endif %}
-                      {% elif role == "E" %}
-                        {% set editors = contributors|sort(attribute='last_name') %}
-                        {% if editors %}
-                          <dt>Editors</dt>
-                          {% for editor in editors %}
-                          <dd inlist="" rel="bibo:editor" class="p-author h-card vcard">
-                              <span typeof="foaf:Person">
-                              <span class="p-name fn" property="foaf:lastName">{{ editor.last_name }}</span>,
-                              <span class="p-name fn" property="foaf:firstName">{{ editor.first_name }}</span>
-                              {% if editor.affiliation.website and editor.affiliation.name %}
-                                 - <a href="{{ editor.affiliation.website }}" class="p-org org h-org h-card" rel="foaf:workplaceHomepage">{{ editor.affiliation.name }}</a>
-                              {% elif editor.affiliation.name %}
-                                 - <span class="p-org org h-org h-card">{{ editor.affiliation.name }}</span>
+                      </dd>
+                      {% if entity.applicationProfileUsageNote[language] %}
+                        <dt>Gebruik</dt>
+                        <dd>
+                          {{ entity.applicationProfileUsageNote[language] | safe }}
+                        </dd>
+                      {% endif %}
+                      {% if ((entity.parents | length) > 0 ) %}
+                        <dt>Subklasse van</dt>
+                        <dd>
+                          {%- for parent in entity['parents'] %}
+                            <a href="#{{ parent.applicationProfileLabel[language] | generateAnchorTag() }}">{{ parent.applicationProfileLabel[language] }}</a>
+                            {% if not loop.last %}, {% endif %}
+                          {%- endfor %}
+                        </dd>
+                      {% endif %}
+                      <dt>Eigenschappen</dt>
+                      {% if ((entity.properties | length) > 0 ) %}
+                        <dd>Voor deze entiteit zijn de volgende eigenschappen gedefinieerd:
+                          {%- for prop in entity['properties'] %}
+                            {% if prop.applicationProfileLabel[language] %}
+                              <a href="#{{ entitylabel | generateAnchorTag(prop.applicationProfileLabel[language]) }}">{{ prop.applicationProfileLabel[language] }}</a>
+                            {% endif %}
+                            {% if not loop.last %}, {% endif %}
+                          {%- endfor %}.
+                        </dd>
+                      {% else %}
+                        <dd>Voor deze entiteit zijn geen eigenschappen gedefinieerd.</dd>
+                      {% endif %}
+                    </dl>
+                    {% if ((entity.properties | length) > 0 ) %}
+                      <div class="vl-u-table-overflow">
+                        <table class="vl-data-table">
+                          <thead>
+                            <tr class="vl-data-table__header">
+                              <th class="vl-data-table__header-title data-table__header-title--sortable-active">Eigenschap</th>
+                              <th class="vl-data-table__header-title">Verwacht Type</th>
+                              <th class="vl-data-table__header-title">Kardinaliteit</th>
+                              <th class="vl-data-table__header-title">Beschrijving</th>
+                              <th class="vl-data-table__header-title">Gebruik</th>
+                              <th class="vl-data-table__header-title">Codelijst</th>
+                            </tr>
+                          </thead>
+                          <tbody class="supertype">
+                            {% for prop in entity['properties'] %}
+                              {% if prop.applicationProfileLabel[language] %}
+                                {% set proplabel = prop.applicationProfileLabel[language] %}
+                              {% else %}
+                                {% set proplabel = "ERROR" %}
                               {% endif %}
-                							{% if editor.email %}
-                                 - <span class="ed_mailto"><a href="mailto:{{ editor.email }}" rel="foaf:mbox" class="u-email email">{{ editor.email }}</a></span>
-                              {% endif %}
-                							</span>
-                          </dd>
-                        {% endfor %}
-                        {% endif %}
-                      {% elif role == "C" %}
-                        {% set pure_contributors = contributors|sort(attribute='last_name') %}
-                        {% if pure_contributors %}
-                        <dt>Medewerkers</dt>
-                          {% for contributor in pure_contributors %}
-                          <dd inlist="" rel="dcterms:contributor" class="p-author h-card vcard">
-                              <span typeof="foaf:Person">
-                              <span class="p-name fn" property="foaf:lastName">{{ contributor.last_name }}</span>,
-                              <span class="p-name fn" property="foaf:firstName">{{ contributor.first_name }}</span>
-                              {% if contributor.affiliation.website and contributor.affiliation.name %}
-                              - <a href="{{ contributor.affiliation.website }}" class="p-org org h-org h-card" rel="foaf:workplaceHomepage">{{ contributor.affiliation.name }}</a>
-                              {% elif contributor.affiliation.name %}
-                              - <span class="p-org org h-org h-card">{{ contributor.affiliation.name }}</span>
-                              {% endif %}
-                							{% if contributor.email %}
-                               - <span class="ed_mailto"><a href="mailto:{{ contributor.email }}" rel="foaf:mbox" class="u-email email">{{ contributor.email }}</a></span>
-                              {% endif %}
-							                </span>
-                          </dd>
+                              <tr id="{{ entitylabel | generateAnchorTag(proplabel) }}" typeof="rdfs:Property" resource="{{ prop.uri }}">
+                                <td>
+                                  <code property="rdfs:label">
+                                    <a href="{{ prop.id }}" class="js-vl-tooltip" data-vl-tooltip-content="{{ prop.id }}" data-vl-tooltip-placement="right">{{ proplabel }}</a>
+                                  </code>
+                                </td>
+                                <td>
+                                  {% if prop.range %}
+                                    {% if prop.range.applicationProfileLabel[language] %}
+                                      {% if prop.range.listedInDocument %}
+                                        <a href="#{{ prop.range.applicationProfileLabel[language] | generateAnchorTag() }}" class="js-vl-tooltip" data-vl-tooltip-content="{{ prop.range.applicationProfileLabel[language] }}" data-vl-tooltip-placement="right">{{ prop.range.applicationProfileLabel[language] }}</a>
+                                      {% else %}
+                                        <a href="{{ prop.range.id }}" class="js-vl-tooltip" data-vl-tooltip-content="{{ prop.range.id }}" data-vl-tooltip-placement="right">{{ prop.range.applicationProfileLabel[language] }}</a>
+                                      {% endif %}
+                                    {% endif %}
+                                  {% endif %}
+                                </td>
+                                <td>
+                                  {% if prop.minCount == prop.maxCount %}
+                                    {% set cardinality = prop.minCount %}
+                                  {% else %}
+                                    {% set cardinality = prop.minCount + '..' + prop.maxCount %}
+                                  {% endif %}
+                                  {{ cardinality }}
+                                </td>
+                                <td property="rdfs:comment">
+                                  {% if prop.applicationProfileDefinition[language] %}
+                                    {{ prop.applicationProfileDefinition[language] }}
+                                  {% endif %}
+                                </td>
+                                <td property="vann:usageNote">
+                                  {% if prop.applicationProfileUsageNote[language] %}
+                                    {{ prop.applicationProfileUsageNote[language] | safe }}
+                                  {% endif %}
+                                </td>
+                                <td>
+                                  {% if prop.codelist %}
+                                    <a href="{{ prop.codelist }}">Link</a>
+                                  {% endif %}
+                                </td>
+                              </tr>
                             {% endfor %}
+                          </tbody>
+                        </table>
+                      </div>
+                    {% endif %}
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+
+            {% if ( ( data.dataTypes | length ) > 0 ) %}
+              <div class="vl-region vl-region--no-space-top">
+                <h2 class="vl-title--h2">Datatypes</h2>
+                {% for dataType in data.dataTypes %}
+                  {% if dataType.applicationProfileLabel[language] %}
+                    {% set dataTypelabel = dataType.applicationProfileLabel[language] %}
+                  {% else %}
+                    {% set dataTypelabel = "ERROR" %}
+                  {% endif %}
+                  <div class="vl-region vl-region--no-space-top">
+                    <h3 class="vl-title--h3" id="{{ dataType.id }}">
+                      <a href="{{ dataType.id }}" class="js-vl-tooltip" data-vl-tooltip-content="{{ dataType.id }}" id="{{ dataTypelabel | generateAnchorTag() }}" data-vl-tooltip-placement="right">{{ dataTypelabel }}</a>
+                    </h3>
+                    <div class="vl-region vl-region--no-space-top">
+                      <dl>
+                        <dt>Beschrijving</dt>
+                        <dd>
+                          {% if dataType.applicationProfileDefinition[language] %}
+                            {{ dataType.applicationProfileDefinition[language] }}
+                          {% endif %}
+                        </dd>
+                        {% if dataType.applicationProfileUsageNote[language] %}
+                          <dt>Gebruik</dt>
+                          <dd>
+                            {{ dataType.applicationProfileUsageNote[language] | safe }}
+                          </dd>
+                        {% endif %}
+                        {% if ((dataType.parents | length) > 0 ) %}
+                          <dt>Subklasse van</dt>
+                          <dd>
+                            {%- for parent in dataType['parents'] %}
+                              <a href="#{{ parent.applicationProfileLabel[language] | generateAnchorTag() }}">{{ parent.applicationProfileLabel[language] }}</a>
+                              {% if not loop.last %}, {% endif %}
+                            {%- endfor %}
+                          </dd>
+                        {% endif %}
+                        <dt>Eigenschappen</dt>
+                        {% if ((dataType.properties | length) > 0 ) %}
+                          <dd>Voor dit datatype zijn de volgende eigenschappen gedefinieerd:
+                            {%- for prop in dataType['properties'] %}
+                              <a href="#{{ dataTypelabel | generateAnchorTag(prop.applicationProfileLabel[language]) }}">{{ prop.applicationProfileLabel[language] }}</a>
+                              {% if not loop.last %}, {% endif %}
+                            {%- endfor %}.
+                          </dd>
+                        {% else %}
+                          <dd>Voor dit datatype zijn geen eigenschappen gedefinieerd.</dd>
+                        {% endif %}
+                      </dl>
+                      {% if ((dataType.properties | length) > 0 ) %}
+                        <div class="vl-u-table-overflow">
+                          <table class="vl-data-table">
+                            <thead>
+                              <tr class="vl-data-table__header">
+                                <th class="vl-data-table__header-title data-table__header-title--sortable-active">Eigenschap</th>
+                                <th class="vl-data-table__header-title">Verwacht Type</th>
+                                <th class="vl-data-table__header-title">Kardinaliteit</th>
+                                <th class="vl-data-table__header-title">Beschrijving</th>
+                                <th class="vl-data-table__header-title">Gebruik</th>
+                                <th class="vl-data-table__header-title">Codelijst</th>
+                              </tr>
+                            </thead>
+                            <tbody class="supertype">
+                              {% for prop in dataType['properties'] %}
+                                {% if prop.applicationProfileLabel[language] %}
+                                  {% set proplabel = prop.applicationProfileLabel[language] %}
+                                {% else %}
+                                  {% set proplabel = "ERROR" %}
+                                {% endif %}
+                                <tr id="{{ dataTypelabel | generateAnchorTag(proplabel) }}" typeof="rdfs:Property" resource="{{ prop.uri }}">
+                                  <td>
+                                    <code property="rdfs:label">
+                                      <a href="{{ prop.id }}" class="js-vl-tooltip" data-vl-tooltip-content="{{ prop.id }}" data-vl-tooltip-placement="right">{{ proplabel }}</a>
+                                    </code>
+                                  </td>
+                                  <td>
+                                    {% if prop.range %}
+                                      {% if prop.range.applicationProfileLabel[language] %}
+                                        {% if prop.range.listedInDocument %}
+                                          <a href="#{{ prop.range.applicationProfileLabel[language] | generateAnchorTag() }}" class="js-vl-tooltip" data-vl-tooltip-content="{{ prop.range.applicationProfileLabel[language] }}" data-vl-tooltip-placement="right">{{ prop.range.applicationProfileLabel[language] }}</a>
+                                        {% else %}
+                                          <a href="{{ prop.range.id }}" class="js-vl-tooltip" data-vl-tooltip-content="{{ prop.range.id }}" data-vl-tooltip-placement="right">{{ prop.range.applicationProfileLabel[language] }}</a>
+                                        {% endif %}
+                                      {% endif %}
+                                    {% endif %}
+                                  </td>
+                                  <td>
+                                    {% if prop.minCount == prop.maxCount %}
+                                      {% set cardinality = prop.minCount %}
+                                    {% else %}
+                                      {% set cardinality = prop.minCount + '..' + prop.maxCount %}
+                                    {% endif %}
+                                    {{ cardinality }}
+                                  </td>
+                                  <td property="rdfs:comment">
+                                    {% if prop.applicationProfileDefinition[language] %}
+                                      {{ prop.applicationProfileDefinition[language] }}
+                                    {% endif %}
+                                  </td>
+                                  <td property="vann:usageNote">
+                                    {% if prop.applicationProfileUsageNote[language] %}
+                                      {{ prop.applicationProfileUsageNote[language] | safe }}
+                                    {% endif %}
+                                  </td>
+                                  <td>
+                                    {% if prop.codelist %}
+                                      <a href="{{ prop.codelist }}">Link</a>
+                                    {% endif %}
+                                  </td>
+                                </tr>
+                              {% endfor %}
+                            </tbody>
+                          </table>
+                        </div>
+                      {% endif %}
+                    </div>
+                  </div>
+                {% endfor %}
+              </div>
+            {% endif %}
+
+            <div class="vl-region vl-region--no-space-top" id="jsonld">
+              <h2 class="vl-title--h2" aria-level="1" role="heading" id="h2_sotd">JSON-LD context</h2>
+              (niet normatief)
+              {% block jsonld %}
+                <p>Een herbruikbare JSON-LD context definitie voor dit implementatiemodel is terug te vinden op:
+                  <a href="{{ data.metadata.documentroot }}/context/{{ data.metadata.filename }}.jsonld" target="_blank">{{ data.metadata.documentroot }}/context/{{ data.metadata.filename }}.jsonld</a>
+                </p>
+              {% endblock %}
+            </div>
+
+            <div class="vl-region vl-region--no-space-top" id="shacl">
+              <h2 class="vl-title--h2" aria-level="1" role="heading" id="h2_sotd">SHACL template</h2>
+              (niet normatief)
+              {% block shacl %}
+                <p>Een herbruikbare SHACL template definitie voor dit implementatiemodel is terug te vinden op:
+                  <a href="{{ data.metadata.documentroot }}/shacl/{{ data.metadata.filename }}-SHACL.ttl" target="_blank">{{ data.metadata.documentroot }}/shacl/{{ data.metadata.filename }}-SHACL.ttl</a>
+                </p>
+              {% endblock %}
+            </div>
+
+            <div class="vl-region vl-region--no-space-top" id="swagger">
+              <h2 class="vl-title--h2" aria-level="1" role="heading" id="h2_sotd">OpenAPI componenten</h2>
+              (niet normatief)
+              {% block swagger %}
+                <p>Dit bestand bevat de herbruikbare OpenAPI componenten gebaseerd op de klassen en eigenschappen van dit implementatiemodel:</p>
+                <p>
+                  <a href="{{ data.metadata.documentroot }}/swagger/components.json" target="_blank">{{ data.metadata.documentroot }}/swagger/components.json</a>
+                </p>
+              {% endblock %}
+            </div>
+
+            <div class="vl-region vl-region--no-space-top" id="mappingext">
+              <h2 class="vl-title--h2" aria-level="1" role="heading" id="h2_sotd">Gebruikte (externe) terminologie</h2>
+              <p>Deze sectie geeft een overzicht hoe terminologie uit vocabularia is gebruikt in dit model.</p>
+              <p>
+                Dit implementatiemodel steunt op termen uit deze eigen beheerde vocabularia:
+                <ul>
+                  {% for ns in data.metadata.inDomainNamespaces %}
+                    <li>
+                      <a href="{{ ns }}">{{ ns }}</a>
+                    </li>
+                  {% endfor %}
+                </ul>
+              </p>
+              <p>Externe terminologie, die buiten de eigen namespace {{ data.metadata.uridomain }} valt wordt opgelijst in onderstaande tabel met label,
+              zoals deze te vinden is in het model en de achterliggende URI.</p>
+              <p>
+                Bij het hergebruik van externe terminologie worden de principes van de <a href="https://semiceu.github.io/style-guide/1.0.0/index.html" target="_blank">SEMIC Style Guide</a> gehanteerd.
+                Dat wil zeggen: men verklaart zich akkoord met de achterliggende definitie, labels en beperkingen geassocieerd met de
+                URI in de context van het implementatiemodel. De definities, labels en gebruiksnotas mogen dus niet in tegenspraak zijn met deze van de URI.
+              </p>
+              <table class="definition external">
+                <thead>
+                  <tr>
+                    <th>term</th>
+                    <th>URI</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for entity in data.classes %}
+                    {% if entity.applicationProfileLabel[language] %}
+                      {% if entity.scope == "https://data.vlaanderen.be/id/concept/scope/External" %}
+                        <tr>
+                          <td>
+                            <a href="#{{ entity.applicationProfileLabel[language] | generateAnchorTag() }}">{{ entity.applicationProfileLabel[language] }}</a>
+                          </td>
+                          <td>
+                            <b><code>{{ entity.id }}</code></b>
+                          </td>
+                        </tr>
+                      {% endif %}
+                      {% for prop in entity.properties %}
+                        {% if prop.scope == "https://data.vlaanderen.be/id/concept/scope/External" %}
+                          {% if prop.applicationProfileLabel[language] %}
+                            <tr>
+                              <td>
+                                <a href="#{{ entity.applicationProfileLabel[language] | generateAnchorTag(prop.applicationProfileLabel[language]) }}">{{ entity.applicationProfileLabel[language] }}.{{ prop.applicationProfileLabel[language] }}</a>
+                              </td>
+                              <td>
+                                <code>{{ prop.id }}</code>
+                              </td>
+                            </tr>
                           {% endif %}
                         {% endif %}
                       {% endfor %}
-                </dl>
-              </div>
-			 		  
-			  
+                    {% endif %}
+                  {% endfor %}
+                  {% for entity in data.dataTypes %}
+                    {% if entity.applicationProfileLabel[language] %}
+                      {% if entity.scope == "https://data.vlaanderen.be/id/concept/scope/External" %}
+                        <tr>
+                          <td>
+                            <a href="#{{ entity.applicationProfileLabel[language] | generateAnchorTag() }}">{{ entity.applicationProfileLabel[language] }}</a>
+                          </td>
+                          <td>
+                            <code>{{ entity.id }}</code>
+                          </td>
+                        </tr>
+                      {% endif %}
+                      {% for prop in entity.properties %}
+                        {% if prop.scope == "https://data.vlaanderen.be/id/concept/scope/External" %}
+                          {% if prop.applicationProfileLabel[language] %}
+                            <tr>
+                              <td>
+                                <a href="#{{ entity.applicationProfileLabel[language] | generateAnchorTag(prop.applicationProfileLabel[language]) }}">{{ entity.applicationProfileLabel[language] }}.{{ prop.applicationProfileLabel[language] }}</a>
+                              </td>
+                              <td>
+                                <code>{{ prop.id }}</code>
+                              </td>
+                            </tr>
+                          {% endif %}
+                        {% endif %}
+                      {% endfor %}
+                    {% endif %}
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+
+            <div class="vl-region vl-region--no-space-top" id="sqlite">
+              <h2 class="vl-title--h2" aria-level="1" role="heading" id="h2_sotd">SQLite download</h2>
+              {% block sqlite %}
+                <p>Een herbruikbare SQLite database van alle implementatiemodellen is terug te vinden op: <a href="https://wegenenverkeer.data.vlaanderen.be/doc/implementatiemodel/master/html/OTL.db" target="_blank">SQLite download</a></p>
+              {% endblock %}
+            </div>
+
+            <div class="vl-region vl-region--no-space-top" id="auteursenmedewerkers">
+              <h2 class="vl-title--h2" aria-level="1" role="heading" id="h2_sotd">Auteurs en medewerkers</h2>
+            </div>
+
+            <div class="head" role="contentinfo" id="respecHeader">
+              <dl>
+                {% for role, contributors in (data.stakeholders.contributors | default([], true) | groupby("role")) %}
+                  {% if role == "A" %}
+                    {% set authors = contributors|sort(attribute='last_name') %}
+                    {% if authors %}
+                      <dt>Auteurs</dt>
+                      {% for author in authors %}
+                        <dd inlist="" rel="foaf:maker" class="p-author h-card vcard">
+                          <span typeof="foaf:Person">
+                            <span class="p-name fn" property="foaf:lastName">{{ author.last_name }}</span>,
+                            <span class="p-name fn" property="foaf:firstName">{{ author.first_name }}</span>
+                            {% if author.affiliation.website and author.affiliation.name %}
+                              - <a href="{{ author.affiliation.website }}" class="p-org org h-org h-card" rel="foaf:workplaceHomepage">{{ author.affiliation.name }}</a>
+                            {% elif author.affiliation.name %}
+                              - <span class="p-org org h-org h-card">{{ author.affiliation.name }}</span>
+                            {% endif %}
+                            {% if author.email %}
+                              - <span class="ed_mailto"><a href="mailto:{{ author.email }}" rel="foaf:mbox" class="u-email email">{{ author.email }}</a></span>
+                            {% endif %}
+                          </span>
+                        </dd>
+                      {% endfor %}
+                    {% endif %}
+                  {% elif role == "E" %}
+                    {% set editors = contributors|sort(attribute='last_name') %}
+                    {% if editors %}
+                      <dt>Editors</dt>
+                      {% for editor in editors %}
+                        <dd inlist="" rel="bibo:editor" class="p-author h-card vcard">
+                          <span typeof="foaf:Person">
+                            <span class="p-name fn" property="foaf:lastName">{{ editor.last_name }}</span>,
+                            <span class="p-name fn" property="foaf:firstName">{{ editor.first_name }}</span>
+                            {% if editor.affiliation.website and editor.affiliation.name %}
+                              - <a href="{{ editor.affiliation.website }}" class="p-org org h-org h-card" rel="foaf:workplaceHomepage">{{ editor.affiliation.name }}</a>
+                            {% elif editor.affiliation.name %}
+                              - <span class="p-org org h-org h-card">{{ editor.affiliation.name }}</span>
+                            {% endif %}
+                            {% if editor.email %}
+                              - <span class="ed_mailto"><a href="mailto:{{ editor.email }}" rel="foaf:mbox" class="u-email email">{{ editor.email }}</a></span>
+                            {% endif %}
+                          </span>
+                        </dd>
+                      {% endfor %}
+                    {% endif %}
+                  {% elif role == "C" %}
+                    {% set pure_contributors = contributors|sort(attribute='last_name') %}
+                    {% if pure_contributors %}
+                      <dt>Medewerkers</dt>
+                      {% for contributor in pure_contributors %}
+                        <dd inlist="" rel="dcterms:contributor" class="p-author h-card vcard">
+                          <span typeof="foaf:Person">
+                            <span class="p-name fn" property="foaf:lastName">{{ contributor.last_name }}</span>,
+                            <span class="p-name fn" property="foaf:firstName">{{ contributor.first_name }}</span>
+                            {% if contributor.affiliation.website and contributor.affiliation.name %}
+                              - <a href="{{ contributor.affiliation.website }}" class="p-org org h-org h-card" rel="foaf:workplaceHomepage">{{ contributor.affiliation.name }}</a>
+                            {% elif contributor.affiliation.name %}
+                              - <span class="p-org org h-org h-card">{{ contributor.affiliation.name }}</span>
+                            {% endif %}
+                            {% if contributor.email %}
+                              - <span class="ed_mailto"><a href="mailto:{{ contributor.email }}" rel="foaf:mbox" class="u-email email">{{ contributor.email }}</a></span>
+                            {% endif %}
+                          </span>
+                        </dd>
+                      {% endfor %}
+                    {% endif %}
+                  {% endif %}
+                {% endfor %}
+              </dl>
+            </div>
+
           </div>
           <div class="vl-col--3-12 vl-col--12-12--s vl-col--4-12--m vl-push--1-12 vl-push--reset--m" id="sideNav">
-              <nav class="vl-side-navigation vl-u-sticky vl-region vl-region" id="sideNav">
-                  <div class="vl-side-navigation__content js-scrollspy">
-                      <div class="vl-side-navigation__group">
-                          <ul>
-                              <li class="vl-side-navigation__item">
-                                  <a href="#introduction">Inleiding</a>
-                              </li>
-                              <li class="vl-side-navigation__item">
-                                  <a href="#summary">Samenvatting</a>
-                              </li>
-                              <li class="vl-side-navigation__item">
-                                  <a href="#status">Status van dit document</a>
-                              </li>
-                              <li class="vl-side-navigation__item">
-                                  <a href="#license">Licentie</a>
-                              </li>
-                              <li class="vl-side-navigation__item">
-                                  <a href="#conformance">Conformiteit</a>
-                              </li>
-                              <li class="vl-side-navigation__item">
-                                  <a href="#overview">Overzicht</a>
-                              </li>
-							  <li class="vl-side-navigation__item">
-                                  <a href="#sqlite">SQLite download</a>
-                              </li>
-							  <li class="vl-side-navigation__item">
-                                  <a href="mailto:TeamBim@verzendlijst.wegenenverkeer.be" target="_blank">Contacteer ons / feedback</a>
-                              </li>
-							  <!--
-                              <li class="vl-side-navigation__item">
-                                  <a href="#jsonld">JSON-LD Context</a>
-                              </li>
-                              <li class="vl-side-navigation__item">
-                                  <a href="#shacl">SHACL template</a>
-                              </li>
-							  -->
-							  <li class="vl-side-navigation__item">
-                                  <a href="#auteursenmedewerkers">Auteurs en medewerkers</a>
-                              </li>
-                          </ul>
-                      </div>
-                  </div>
-              </nav>
+            <nav class="vl-side-navigation vl-u-sticky vl-region vl-region" id="sideNav">
+              <div class="vl-side-navigation__content js-scrollspy">
+                <div class="vl-side-navigation__group">
+                  <ul>
+                    <li class="vl-side-navigation__item">
+                      <a href="#introduction">Inleiding</a>
+                    </li>
+                    <li class="vl-side-navigation__item">
+                      <a href="#summary">Samenvatting</a>
+                    </li>
+                    <li class="vl-side-navigation__item">
+                      <a href="#status">Status van dit document</a>
+                    </li>
+                    <li class="vl-side-navigation__item">
+                      <a href="#license">Licentie</a>
+                    </li>
+                    <li class="vl-side-navigation__item">
+                      <a href="#conformance">Conformiteit</a>
+                    </li>
+                    <li class="vl-side-navigation__item">
+                      <a href="#overview">Overzicht</a>
+                    </li>
+                    <li class="vl-side-navigation__item">
+                      <a href="#jsonld">JSON-LD Context</a>
+                    </li>
+                    <li class="vl-side-navigation__item">
+                      <a href="#shacl">SHACL template</a>
+                    </li>
+                    <li class="vl-side-navigation__item">
+                      <a href="#swagger">OpenAPI componenten</a>
+                    </li>
+                    <li class="vl-side-navigation__item">
+                      <a href="#mappingext">Externe terminologie</a>
+                    </li>
+                    <li class="vl-side-navigation__item">
+                      <a href="#sqlite">SQLite download</a>
+                    </li>
+                    <li class="vl-side-navigation__item">
+                      <a href="mailto:TeamBim@verzendlijst.wegenenverkeer.be" target="_blank">Contacteer ons / feedback</a>
+                    </li>
+                    <li class="vl-side-navigation__item">
+                      <a href="#auteursenmedewerkers">Auteurs en medewerkers</a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </nav>
           </div>
-    <!-- End page content -->
+          <!-- End page content -->
+        </div>
       </div>
     </div>
   </div>
-  </div>
+
   <div id="vlaanderen-footer">
     <!-- insert your Vlaanderen-footer-code here -->
-    <script type="text/javascript" src="https://widgets.vlaanderen.be/widget/live/d6d44414e7c242f396ab6da8f8da5198"></script>
+    <script src="https://prod.widgets.burgerprofiel.vlaanderen.be/api/v1/widget/f1d7f80f-ad17-4f25-92b4-027a99785068/embed"></script>
     <!-- End global footer-->
   </div>
 
   <style>
+    .external {
+      line-break: anywhere;
+    }
     @media screen {  /* hide from IE3 */
       a[href]:hover { background: #ffa }
     }
@@ -534,30 +809,18 @@
     dt { font-weight: bold }
     pre, code { font-family: monospace } /* navigator 4 requires this */
     em {
-          font-style: italic;
+      font-style: italic;
     }
     img {
-       width: 100%;
+      width: 100%;
     }
     .vl-tooltip {
       max-width: 128rem;
     }
   </style>
 
-    <script src="https://data.vlaanderen.be/assets/dist/core.js"></script>
-    <script src="https://data.vlaanderen.be/assets/dist/tooltip.js"></script>
-
-
-    <script src="https://data.vlaanderen.be/assets/dist/core.js"></script>
-    <script src="https://data.vlaanderen.be/assets/dist/tooltip.js"></script>
-
-
-    <script src="https://data.vlaanderen.be/assets/dist/core.js"></script>
-    <script src="https://data.vlaanderen.be/assets/dist/tooltip.js"></script>
-
-
-    <script src="https://data.vlaanderen.be/assets/dist/core.js"></script>
-    <script src="https://data.vlaanderen.be/assets/dist/tooltip.js"></script>
+  <script src="https://data.vlaanderen.be/assets/dist/core.js"></script>
+  <script src="https://data.vlaanderen.be/assets/dist/tooltip.js"></script>
 
 </body>
 </html>

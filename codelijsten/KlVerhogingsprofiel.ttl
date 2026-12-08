@@ -7,3 +7,19 @@
 <https://www.w3.org/ns/adms#status> <https://wegenenverkeer.data.vlaanderen.be/id/concept/KlAdmsStatus/ingebruik>;
   skos:definition "De mogelijke opties voor de vorm van het lengteprofiel van een op- en afritverhoging."@nl;
   skos:prefLabel "Verhogingsprofiel lijst"@nl.
+
+<https://wegenenverkeer.data.vlaanderen.be/id/concept/KlVerhogingsprofiel/trapezo-daal> a skos:Concept;
+<https://www.w3.org/ns/adms#status> <https://wegenenverkeer.data.vlaanderen.be/id/concept/KlAdmsStatus/ingebruik>;
+  skos:definition "Profiel waarbij een vlak een hellend oppervlak met een constante helling vormt, als schuine zijde van een trapezoïdaal lengteprofiel."@nl;
+  skos:inScheme <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlVerhogingsprofiel>;
+  skos:notation "trapezo-daal";
+  skos:prefLabel "trapezoïdaal"@nl;
+  skos:topConceptOf <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlVerhogingsprofiel> .
+
+<https://wegenenverkeer.data.vlaanderen.be/id/concept/KlVerhogingsprofiel/sinusoi-aal> a skos:Concept;
+<https://www.w3.org/ns/adms#status> <https://wegenenverkeer.data.vlaanderen.be/id/concept/KlAdmsStatus/ingebruik>;
+  skos:definition "Profiel waarbij het lengteprofiel een sinusvormig verloop heeft, met een geleidelijk veranderende helling."@nl;
+  skos:inScheme <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlVerhogingsprofiel>;
+  skos:notation "sinusoi-aal";
+  skos:prefLabel "sinusoiïaal"@nl;
+  skos:topConceptOf <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlVerhogingsprofiel> .

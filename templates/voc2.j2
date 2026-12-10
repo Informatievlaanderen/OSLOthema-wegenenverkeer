@@ -23,7 +23,7 @@
     <link rel="apple-touch-icon" sizes="152x152" href="https://data.vlaanderen.be/assets/favicon/icons/icon-highres-precomposed.png"/>
 
 
-    <title>{{ metadata.title }}</title>
+    <title>{{ data.metadata.title }}</title>
     <!--[if lt IE 9]><script src='https://www.w3.org/2008/site/js/html5shiv.js'></script><![endif]-->
   </head>
   <body class="h-entry" role="document" id="respecDocument">
@@ -37,73 +37,46 @@
             <div class="vl-grid u-hr">
                 <div class="vl-col--9-12 vl-col--1-1--s">
                     <div class="head" role="contentinfo" id="respecHeader">
-                    <h1 class="vl-title--h1 title p-name"  property="dcterms:title" id="title">{{ metadata.title }}</h1>
+                    <h1 class="vl-title--h1 title p-name"  property="dcterms:title" id="title">{{ data.metadata.title }}</h1>
 
-                    {% if metadata.prefix %}
-                    <h2 class="vl-title--h2" id="subtitle" property="bibo:subtitle">Specificatie van <em>{{ metadata.prefix }}</em></h2>
+                    {% if data.metadata.prefix %}
+                    <h2 class="vl-title--h2" id="subtitle" property="bibo:subtitle">Specificatie van <em>{{ data.metadata.prefix }}</em></h2>
                     {% endif %}
 
-              <div class="head" role="status" id="status">
-			 
-              <dl>
-              <dt>Status</dt><dd><a href="{{metadata.status}}">{{metadata.status}}</a></dd>
-              <dt>Uitgegeven op</dt><dd>{{metadata.issued}}</dd>
-              <dt>Deze versie</dt><dd><a href="{{metadata.navigation.self}}">{{metadata.navigation.self}}</a></dd>
-			  <dt>Release notes deze versie</dt><dd><a href="/doc/implementatiemodel/master/html/ReleaseNotes.zip" target="_blank">Release notes</a></dd>
-              {% if metadata.navigation.next %}
-              <dt>Volgende versie</dt><dd><a href="{{metadata.navigation.next}}">{{metadata.navigation.next}}</a></dd>
-              {% endif %}
-              {% if metadata.navigation.prev %}
-              <dt>Vorige versie</dt><dd><a href="{{metadata.navigation.prev}}">{{metadata.navigation.prev}}</a></dd>
-              {% endif %}
-              </dl>
-			   <!--
-			  <dl>
-              <dt></dt><dd><a href="{{metadata.status}}">Status</a></dd>
-              <dt>Uitgegeven op</dt><dd>{{metadata.issued}}</dd>
-              <dt></dt><dd><a href="{{metadata.navigation.self}}">Deze versie</a></dd>
-			  <dt></dt><dd><a href="/doc/implementatiemodel/master/html/ReleaseNotes.zip" target="_blank">Release notes deze versie</a></dd>
-              {% if metadata.navigation.next %}
-              <dt></dt><dd><a href="{{metadata.navigation.next}}">Volgende versie</a></dd>
-              {% endif %}
-              {% if metadata.navigation.prev %}
-              <dt></dt><dd><a href="{{metadata.navigation.prev}}">Vorige versie</a></dd>
-              {% endif %}
-              </dl>
-			  -->
-			  
-              </div>
-                    </div>
+              {% if data.metadata.autotranslate %}
+                <div class="disclaimer">
+                  <p>Dit document is een vertaling van het {{ data.metadata.primaryLanguage }} naar het Nederlands.</p>
                 </div>
-              <div class="head" role="metainfo" id="metainfo">
-			 
+              {% endif %}
+              <div class="head" role="status" id="status">
               <dl>
-              <dt>Brondata</dt><dd><a href="{{metadata.repositoryurl}}">{{metadata.repositoryurl}}</a></dd>
-              <dt>Changelog</dt><dd><a href="{{metadata.changelogurl}}">{{metadata.changelogurl}}</a></dd>
-              
-              <dt>Standaardenregister</dt><dd><a href="{{metadata.standaardregisterurl}}">{{metadata.standaardregisterurl}}</a></dd>
-
-              <dt>Afhankelijkheden</dt><dd>
-                {% for dep in metadata.dependencies %}
-		<a href="{{ dep.packageurl }}">{{ dep.packagelabel }}</a>
-                {% endfor %}
-		</dd>
+              <dt>Status</dt><dd><a href="{{ data.metadata.status }}">{{ data.metadata.statuslabel }}</a></dd>
+              <dt>Uitgegeven op</dt><dd>{{ data.metadata.issued }}</dd>
+              <dt>Deze versie</dt><dd><a href="{{ data.metadata.navigation.self }}">{{ data.metadata.navigation.self }}</a></dd>
+              <dt>Release notes deze versie</dt><dd><a href="/doc/implementatiemodel/master/html/ReleaseNotes.zip" target="_blank">Release notes</a></dd>
+              {% if data.metadata.navigation.next %}
+              <dt>Volgende versie</dt><dd><a href="{{ data.metadata.navigation.next }}">{{ data.metadata.navigation.next }}</a></dd>
+              {% endif %}
+              {% if data.metadata.navigation.prev %}
+              <dt>Vorige versie</dt><dd><a href="{{ data.metadata.navigation.prev }}">{{ data.metadata.navigation.prev }}</a></dd>
+              {% endif %}
               </dl>
-			   <!--
-			  <dl>
-              <dt></dt><dd><a href="{{metadata.repositoryurl}}">Brondata</a></dd>
-              <dt></dt><dd><a href="{{metadata.changelogurl}}">Changelog</a></dd>          
-              <dt></dt><dd><a href="{{metadata.standaardregisterurl}}">Standaardenregister</a></dd>
+              </div>
 
+              <div class="head" role="metainfo" id="metainfo">
+              <dl>
+              <dt>Brondata</dt><dd><a href="{{ data.metadata.repositoryurl }}">{{ data.metadata.repositoryurl }}</a></dd>
+              <dt>Changelog</dt><dd><a href="{{ data.metadata.changelogurl }}">{{ data.metadata.changelogurl }}</a></dd>
+              <dt>Standaardenregister</dt><dd><a href="{{ data.metadata.standaardregisterurl }}">{{ data.metadata.standaardregisterurl }}</a></dd>
               <dt>Afhankelijkheden</dt><dd>
-                {% for dep in metadata.dependencies %}
-		<a href="{{ dep.packageurl }}">{{ dep.packagelabel }}</a>
+                {% for dep in data.metadata.dependencies %}
+                <a href="{{ dep.packageurl }}">{{ dep.packagelabel }}</a>
                 {% endfor %}
-		</dd>
-			  -->
+                </dd>
+              </dl>
               </div>
              </div>
-                <!-- <p class="copyright">{{ metadata.rights }}</p> -->
+                <!-- <p class="copyright">{{ data.metadata.rights }}</p> -->
         </div>
     </div>
     <div id="main" itemprop="mainContentOfPage" role="main" tabindex="-1" class="vl-main-content">
@@ -114,8 +87,8 @@
             <div class="vl-region" id="introduction">
               <div class="vl-introduction vl-typography">
               {% block introduction %}
-                <p>Dit document beschrijft een <strong>vocabularium</strong>, in dit geval <strong>{{ metadata.title }}</strong>.
-		Een vocabularium is een verzameling van herbruikbare termen, namelijk klassen en eigenschappen, waarvan hun betekenis is vastgelegd door middel van een label en definitie. 
+                <p>Dit document beschrijft een <strong>vocabularium</strong>, in dit geval <strong>{{ data.metadata.title }}</strong>.
+                Een vocabularium is een verzameling van herbruikbare termen, namelijk klassen en eigenschappen, waarvan hun betekenis is vastgelegd door middel van een label en definitie. 
                 Voor termen gedefinieerd in dit domein zijn er nog bijkomende formele afspraken beschikbaar. Voor externe termen worden de formele afspraken overgenomen van de externe bron. 
                 </p>
               {% endblock %}
@@ -125,15 +98,15 @@
                             <section id="abstract" class="introductory" property="dcterms:abstract" datatype="" typeof="bibo:Chapter" resource="#ref" rel="bibo:Chapter">
                                 <h2 class="vl-title--h2" aria-level="1" role="heading" id="h2_abstract">Samenvatting</h2>
                                 <div class="vl-region vl-region--no-space-top vl-typography" id="summary"> 
-				{% block summary %}
+                                {% block summary %}
                                 <p>
-                                Het {{ metadata.title }} vocabularium specificeert een aantal klassen en eigenschappen om een {{ metadata.title | lower }} te beschrijven.
+                                Het {{ data.metadata.title }} vocabularium specificeert een aantal klassen en eigenschappen om een {{ data.metadata.title | lower }} te beschrijven.
                                 </p>
                                 <p>
-                                {{ metadata.abstract[language] }}
+                                {{ data.metadata.abstract[language] }}
                                 </p>
                                 {% endblock %}
-				</div>
+                                </div>
                             </section>
                         </div>
 
@@ -141,17 +114,17 @@
                             <section class="introductory" id="sotd" typeof="bibo:Chapter" resource="#ref" rel="bibo:Chapter">
                                 <h2 class="vl-title--h2" aria-level="1" role="heading" id="h2_sotd">Status van dit document</h2>
                                 <div class="vl-region vl-region--no-space-top vl-typography" id="status"> 
-				{% block status %}
+                                {% block status %}
                                 <p><em>Deze sectie beschrijft de status van dit document op het moment van publicatie. Het kan zijn dat er ondertussen al nieuwere versies zijn uitgebracht.</em></p><br/>
-                                <p>Een lijst van de recentste vocabularia is terug te vinden op <a href="http://data.vlaanderen.be/ns">http://data.vlaanderen.be/ns</a></p><br/>
+                                <p>Dit vocabularium heeft status <a href="{{ data.metadata.status }}">{{ data.metadata.statuslabel }}</a> en werd uitgegeven op {{ data.metadata.issued }}.</p><br/>
                                 <p>Dit document is een offici&#235;le specificatie van een vocabularium en biedt een gedeeld begrippenkader voor bepaalde concepten. Deze specificatie dient om de definitie, gebruik, domein en bereik van de RDF termen binnen dit domein te verduidelijken. De termen gedefinieerd in dit vocabularium zijn persistent en zullen bijgevolg nooit verdwijnen, noch zullen de definities veranderen behalve dan om een bestaande definitie verder te verduidelijken. Termen kunnen echter wel als verouderd worden bestempeld en vervangen worden in nieuwere versies van deze specificatie.</p>
-                                {% if metadata.comment[language] %}
+                                {% if data.metadata.comment[language] %}
                                 <p>
-                                {{ metadata.comment[language] }}
+                                {{ data.metadata.comment[language] }}
                                 </p>
                                 {% endif %}
                                 {% endblock %}
-				</div>
+                                </div>
                             </section>
                         </div>
 
@@ -159,7 +132,7 @@
                             <section typeof="bibo:Chapter" resource="#ref" rel="bibo:Chapter" id="license-and-liability">
                                 <h2 class="vl-title--h2" id="licenseandliability" aria-level="1" role="heading"><span class="secno">1. </span>Licentie</h2>
                                 {% block license %}
-              <p><span rel="dct:type" property="dct:title" href="http://purl.org/dc/dcmitype/Text" xmlns:dct="http://purl.org/dc/terms/">Deze specificatie</span> van <a rel="cc:attributionURL" property="cc:attributionName" href="http://vlaanderen.be/informatievlaanderen" xmlns:cc="http://creativecommons.org/ns#">Informatie Vlaanderen</a> is gepubliceerd onder de <a href="{{ metadata.license }}" rel="license">"Modellicentie Gratis Hergebruik - v1.0"</a>.</p>
+              <p><span rel="dct:type" property="dct:title" href="http://purl.org/dc/dcmitype/Text" xmlns:dct="http://purl.org/dc/terms/">Deze specificatie</span> van <a rel="cc:attributionURL" property="cc:attributionName" href="http://vlaanderen.be/informatievlaanderen" xmlns:cc="http://creativecommons.org/ns#">Informatie Vlaanderen</a> is gepubliceerd onder de <a href="{{ data.metadata.license }}" rel="license">"Modellicentie Gratis Hergebruik - v1.0"</a>.</p>
                                 {% endblock %}
                             </section>
                         </div>
@@ -178,6 +151,11 @@
 
                                 <h2 class="vl-title--h2" id="overview" aria-level="1" role="heading"><span class="secno">3. </span>Overzicht</h2>
 
+                                {% if data.metadata.autotranslate %}
+                                  <div class="disclaimer">
+                                    <p>Dit document is een vertaling van het {{ data.metadata.primaryLanguage }} naar het Nederlands.</p>
+                                  </div>
+                                {% endif %}
                                 <div class="vl-region vl-region--no-space-top">
                                     <p>Deze sectie somt alle klassen en eigenschappen van het vocabularium op.</p>
                                     <p>
@@ -191,31 +169,31 @@
                                     {% endif %}
                                     </p>
                                     <br />
-                                   <p><a href="https://service.tib.eu/webvowl/#iri={{ metadata.uri }}/voc/{{ metadata.filename }}.ttl">Verken het vocabularium</a></p>
+                                   <p><a href="https://service.tib.eu/webvowl/#iri={{ data.metadata.uri }}/voc/{{ data.metadata.filename }}.ttl">Verken het vocabularium</a></p>
                                 </div>
 
-                                {% if ( ( classes | length) > 0 )%}
+                                {% if ( ( data.classes | length) > 0 )%}
                                 <div class="vl-region vl-region--no-space-top">
                                     <h3 class="vl-title--h3" >Klassen</h3>
                                     <div class="vl-grid">
                                         <p>
                                             |
-											{% for class in classes | sort(attribute=sortattr) %}
-                                            <a href="{{ class.uri  | replace(metadata.uri, '') }}" rel="class">{{ class.name}}</a> |
-                                            {% endfor %}														  
+                                            {% for class in data.classes | sort(attribute=sortattr) %}
+                                            <a href="{{ class.id | replaceBaseURI(data.baseURI) }}" rel="class">{{ class.vocabularyLabel[language] }}</a> |
+                                            {% endfor %}
                                         </p>
                                     </div>
                                 </div>
                                 {% endif %}
 
-                                {% if ( ( properties | length ) > 0 ) %}
+                                {% if ( ( data.properties | length ) > 0 ) %}
                                 <div class="vl-region vl-region--no-space-top">
                                     <h3 class="vl-title--h3" >Eigenschappen</h3>
                                     <div class="vl-grid">
                                         <p>
                                             |
-                                            {% for prop in properties | sort(attribute=sortattr) %}
-                                            <a href="{{ prop.uri  | replace(metadata.uri, '')}}" rel="property">{{ prop.name }}</a> |
+                                            {% for prop in data.properties | sort(attribute=sortattr) %}
+                                            <a href="{{ prop.id | replaceBaseURI(data.baseURI) }}" rel="property">{{ prop.vocabularyLabel[language] }}</a> |
                                             {% endfor %}
                                         </p>
                                     </div>
@@ -228,53 +206,55 @@
                             <section typeof="bibo:Chapter" resource="#ref" rel="bibo:Chapter" id="classes">
 
                                 <h2 class="vl-title--h2" id="classes" aria-level="1" role="heading"><span class="secno">4. </span>Klassen</h2>
-                                {% if classes %}
+                                {% if data.classes %}
                                 <div class="vl-region vl-region--no-space-top">
                                     <p>Deze sectie geeft een formele definitie aan elke klasse.</p>
                                 </div>
-                                {% for class in classes | sort(attribute=sortattr) %}
+                                {% for class in data.classes | sort(attribute=sortattr) %}
                                 <div class="vl-region vl-region--no-space-top">
-                                    <h3 class="vl-title--h3"  id="{{ class.uri | replace(metadata.uri + '#', '') }}">Klasse <em>{{ class.name }}</em></h3>
+                                    <h3 class="vl-title--h3" id="{{ class.id | replaceBaseURI(data.baseURI) }}">Klasse <em>{{ class.vocabularyLabel[language] }}</em></h3>
                                     <table class="definition">
                                         <tbody>
                                           <tr>
                                             <th>Type</th>
                                             <td>Klasse</td>
                                           </tr>
-<!-- The Naam of the property/class is not relevant as it is already in the title of the table
-                                          {% if class.name[language] %}
-                                          <tr>
-                                            <th>Naam</th>
-                                            <td><code>{{ class.name[language] }}</code></td>
-                                          </tr>
-                                          {% endif %}
--->
                                           <tr>
                                             <th>URI</th>
-                                            <td><code>{{ class.uri }}</code></td>
+                                            <td><code>{{ class.id }}</code></td>
                                           </tr>
                                           {% if ( ( class.parents | length ) > 0)  %}
-										  <tr>
+                                          <tr>
                                             <th>Specialisatie van</th>
-											<td><ul>
-					      {% for parent in class.parents|sort %}
-                                              <li><code>{{ parent }}</code></li>
-											{% endfor %}
+                                            <td><ul>
+                                              {% for parent in class.parents|sort %}
+                                              <li><code>{{ parent.id }}</code></li>
+                                              {% endfor %}
                                             </ul></td>
-										  </tr>
+                                          </tr>
                                           {% endif %}
                                           <tr>
                                             <th>Definitie</th>
-                                            <td>{{ class.description[language]}}</td>
+                                            <td>{{ class.vocabularyDefinition[language] }}</td>
                                           </tr>
-                                          {% if class.usage[language] %}
+                                          {% if class.vocabularyUsageNote[language] %}
                                           <tr>
                                             <th>
                                               <p>Gebruik</p>
                                             </th>
-                                            <td>{{ class.usage[language] }}</td>
+                                            <td>{{ class.vocabularyUsageNote[language] }}</td>
                                           </tr>
                                           {% endif %}
+                                          <tr>
+                                            <th>
+                                              <p>Status</p>
+                                            </th>
+                                            {% if class.status %}
+                                              <td><code>{{ class.status }}</code></td>
+                                            {% else %}
+                                              <td><code>{{ data.metadata.status }}</code></td>
+                                            {% endif %}
+                                          </tr>
                                         </tbody>
                                     </table>
                                 </div>
@@ -293,14 +273,14 @@
 
                                 <h2 class="vl-title--h2" id="properties" aria-level="1" role="heading"><span class="secno">5. </span>Eigenschappen</h2>
 
-                                {% if properties %}
+                                {% if data.properties %}
                                 <div class="vl-region vl-region--no-space-top">
                                     <p>Deze sectie geeft een formele definitie aan elke eigenschap.</p>
                                 </div>
 
-                                {% for property in properties | sort(attribute=sortattr) %}
+                                {% for property in data.properties | sort(attribute=sortattr) %}
                                 <div class="vl-region vl-region--no-space-top">
-                                    <h3 class="vl-title--h3"  id="{{ property.uri | replace(metadata.uri + '#', '') }}">Eigenschap <em>{{  property.name[language] }}</em></h3>
+                                    <h3 class="vl-title--h3" id="{{ property.id | replaceBaseURI(data.baseURI) }}">Eigenschap <em>{{ property.vocabularyLabel[language] }}</em></h3>
                                     <table class="definition">
                                         <tbody>
                                           <tr>
@@ -309,48 +289,50 @@
                                           </tr>
                                           <tr>
                                             <th>URI</th>
-                                            <td><code>{{ property.uri }}</code></td>
+                                            <td><code>{{ property.id }}</code></td>
                                           </tr>
-                                          {% if ( ( property.domain  | length ) > 0 )%} 
+                                          {% if ( ( property.domain  | length ) > 0 )%}
                                           <tr>
                                             <th>Domein</th>
-                                            <td><code>
-                                                {% for entity in property.domain %}
-                                                  {{ entity }} 
-                                                {% endfor %}
-                                            </code></td>
+                                            <td><code>{{ property.domain }}</code></td>
                                           </tr>
-                                          {% endif %} 
+                                          {% endif %}
                                           {% if (( property.range  | length ) > 0)%}
                                           <tr>
                                             <th>Bereik</th>
-                                            <td><code>
-                                                {% for entity in property.range %}
-                                                  {{ entity }} 
-                                                {% endfor %}
-                                            </code></td>
+                                            <td><code>{{ property.range.id }}</code></td>
                                           </tr>
                                           {% endif %}
                                           {% if ( ( property.parents | length ) > 0 )  %}
-										                      <tr>
+                                          <tr>
                                             <th>Specialisatie van</th>
-											                      <td><ul>
-											                        {% for parent in property.parents|sort %}
-                                              <li><code>{{ parent }}</code></li>
-                        											{% endfor %}
+                                            <td><ul>
+                                              {% for parent in property.parents|sort %}
+                                              <li><code>{{ parent.id }}</code></li>
+                                              {% endfor %}
                                             </ul></td>
-										                      </tr>
+                                          </tr>
                                           {% endif %}
                                           <tr>
                                             <th>Definitie</th>
-                                            <td>{{ property.description[language] }}</td>
+                                            <td>{{ property.vocabularyDefinition[language] }}</td>
                                           </tr>
-                                          {% if property.usage[language] %}
+                                          {% if property.vocabularyUsageNote[language] %}
                                           <tr>
                                             <th>Gebruik</th>
-                                            <td>{{ property.usage[language] }}</td>
+                                            <td>{{ property.vocabularyUsageNote[language] }}</td>
                                           </tr>
                                           {% endif %}
+                                          <tr>
+                                            <th>
+                                              <p>Status</p>
+                                            </th>
+                                            {% if property.status %}
+                                              <td><code>{{ property.status }}</code></td>
+                                            {% else %}
+                                              <td><code>{{ data.metadata.status }}</code></td>
+                                            {% endif %}
+                                          </tr>
                                         </tbody>
                                     </table>
                                 </div>
@@ -367,7 +349,6 @@
 
                                 <h2 class="vl-title--h2" id="externals" aria-level="1" role="heading"><span class="secno">6. </span>Externe terminologie</h2>
 
-                        
                                 <div class="vl-region vl-region--no-space-top">
                                     <p>Deze sectie geeft een overzicht van terminologie uit andere vocabularia die relevant is voor dit domeinmodel samen met hun Nederlandstalige labels en definities.</p>
                                 </div>
@@ -378,12 +359,11 @@
                                     <h3 class="vl-title--h4" id="{{ external.name[language] }}"><em>{{ external.name[language] }}</em></h3>
                                     <table class="definition">
                                         <tbody>
-                                          
                                           <tr>
                                             <th>URI</th>
                                             <td><code>{{ external.uri }}</code></td>
                                           </tr>
-					 {% if external.definition[language] %}
+                                          {% if external.definition[language] %}
                                           <tr>
                                             <th>Definitie</th>
                                             <td>{{ external.description[language] }}</td>
@@ -395,7 +375,6 @@
                                             <td>{{ external.usage[language] }}</td>
                                           </tr>
                                           {% endif %}
-                                          
                                         </tbody>
                                     </table>
                                 </div>
@@ -413,75 +392,60 @@
 							<h2 class="vl-title--h2" aria-level="1" role="heading" id="h2_sotd"><span class="secno">7. </span>Auteurs en medewerkers</h2>
 							<div class="head" role="contentinfo" id="respecHeader">
 								<dl>
-								 {% for role, contributors in (contributors | default([], true) | groupby("role")) %} 
-								  {% if role == "A" %}
-									{% set authors = contributors|sort(attribute='last_name') %}
-								{% if authors %}
-								  <dt>Auteurs</dt>
-								  {% for author in authors %}
-								  <dd inlist="" rel="foaf:maker" class="p-author h-card vcard">
-									  <span typeof="foaf:Person">
-									  <span class="p-name fn" property="foaf:lastName">{{ author.last_name }}</span>,
-									  <span class="p-name fn" property="foaf:firstName">{{ author.first_name }}</span>
-									  {% if author.affiliation.website and author.affiliation.name %}
-									  - <a href="{{ author.affiliation.website }}" class="p-org org h-org h-card" rel="foaf:workplaceHomepage">{{ author.affiliation.name }}</a>
-									  {% elif author.affiliation.name %}
-									  - <span class="p-org org h-org h-card">{{ author.affiliation.name }}</span>
-									  {% endif %}
-													{% if author.email %}
-									   - <span class="ed_mailto"><a href="mailto:{{ author.email }}" rel="foaf:mbox" class="u-email email">{{ author.email }}</a></span>
-									  {% endif %}
-									  </span>
-								  </dd>
-								  {% endfor %}
-								{% endif %}
-							  {% elif role == "E" %}
-								{% set editors = contributors|sort(attribute='last_name') %}
-								{% if editors %}
-								  <dt>Editors</dt>
-								  {% for editor in editors %}
-								  <dd inlist="" rel="bibo:editor" class="p-author h-card vcard">
-									  <span typeof="foaf:Person">
-									  <span class="p-name fn" property="foaf:lastName">{{ editor.last_name }}</span>,
-									  <span class="p-name fn" property="foaf:firstName">{{ editor.first_name }}</span>
-									  {% if editor.affiliation.website and editor.affiliation.name %}
-										 - <a href="{{ editor.affiliation.website }}" class="p-org org h-org h-card" rel="foaf:workplaceHomepage">{{ editor.affiliation.name }}</a>
-									  {% elif editor.affiliation.name %}
-										 - <span class="p-org org h-org h-card">{{ editor.affiliation.name }}</span>
-									  {% endif %}
-													{% if editor.email %}
-										 - <span class="ed_mailto"><a href="mailto:{{ editor.email }}" rel="foaf:mbox" class="u-email email">{{ editor.email }}</a></span>
-									  {% endif %}
-													</span>
-								  </dd>
-								{% endfor %}
-								{% endif %}
-							  {% elif role == "C" %}
-								{% set pure_contributors = contributors|sort(attribute='last_name') %}
-								{% if pure_contributors %}
-								<dt>Medewerkers</dt>
-								  {% for contributor in pure_contributors %}
-								  <dd inlist="" rel="dcterms:contributor" class="p-author h-card vcard">
-									  <span typeof="foaf:Person">
-									  <span class="p-name fn" property="foaf:lastName">{{ contributor.last_name }}</span>,
-									  <span class="p-name fn" property="foaf:firstName">{{ contributor.first_name }}</span>
-									  {% if contributor.affiliation.website and contributor.affiliation.name %}
-									  - <a href="{{ contributor.affiliation.website }}" class="p-org org h-org h-card" rel="foaf:workplaceHomepage">{{ contributor.affiliation.name }}</a>
-									  {% elif contributor.affiliation.name %}
-									  - <span class="p-org org h-org h-card">{{ contributor.affiliation.name }}</span>
-									  {% endif %}
-													{% if contributor.email %}
-									   - <span class="ed_mailto"><a href="mailto:{{ contributor.email }}" rel="foaf:mbox" class="u-email email">{{ contributor.email }}</a></span>
-									  {% endif %}
-													</span>
-									</dd>
-									{% endfor %}
-								  {% endif %}
-								{% endif %}
-							  {% endfor %}
-							</dl>
+                  {% if ( ( data.stakeholders.authors | length > 0) ) %}
+                    <dt>Auteurs</dt>
+                  {% endif %}
+                  {% set sortedAuthors = (data.stakeholders.authors | sort(attribute='lastName')) %}
+                  {% for author in sortedAuthors %}
+                    <dd inlist="" rel="foaf:maker" class="p-author h-card vcard">
+                      <span typeof="foaf:Person">
+                        <span class="p-name fn" property="foaf:lastName">{{ author.lastName }}</span>,
+                        <span class="p-name fn" property="foaf:firstName">{{ author.firstName }}</span>
+                        {% if author.affiliation.homepage and author.affiliation.affiliationName %}
+                          - <a href="{{ author.affiliation.homepage }}" class="p-org org h-org h-card" rel="foaf:workplaceHomepage">{{ author.affiliation.affiliationName }}</a>
+                        {% elif author.affiliation.affiliationName %}
+                          - <span class="p-org org h-org h-card">{{ author.affiliation.affiliationName }}</span>
+                        {% endif %}
+                      </span>
+                    </dd>
+                  {% endfor %}
+                  {% if ( ( data.stakeholders.editors | length > 0) ) %}
+                    <dt>Editors</dt>
+                  {% endif %}
+                  {% set sortedEditors = (data.stakeholders.editors | sort(attribute='lastName')) %}
+                  {% for editor in sortedEditors %}
+                    <dd inlist="" rel="foaf:maker" class="p-author h-card vcard">
+                      <span typeof="foaf:Person">
+                        <span class="p-name fn" property="foaf:lastName">{{ editor.lastName }}</span>,
+                        <span class="p-name fn" property="foaf:firstName">{{ editor.firstName }}</span>
+                        {% if editor.affiliation.homepage and editor.affiliation.affiliationName %}
+                          - <a href="{{ editor.affiliation.homepage }}" class="p-org org h-org h-card" rel="foaf:workplaceHomepage">{{ editor.affiliation.affiliationName }}</a>
+                        {% elif editor.affiliation.affiliationName %}
+                          - <span class="p-org org h-org h-card">{{ editor.affiliation.affiliationName }}</span>
+                        {% endif %}
+                      </span>
+                    </dd>
+                  {% endfor %}
+                  {% if ( ( data.stakeholders.contributors | length > 0) ) %}
+                    <dt>Medewerkers</dt>
+                  {% endif %}
+                  {% set sortedContributors = (data.stakeholders.contributors | sort(attribute='lastName')) %}
+                  {% for contributor in sortedContributors %}
+                    <dd inlist="" rel="foaf:maker" class="p-author h-card vcard">
+                      <span typeof="foaf:Person">
+                        <span class="p-name fn" property="foaf:lastName">{{ contributor.lastName }}</span>,
+                        <span class="p-name fn" property="foaf:firstName">{{ contributor.firstName }}</span>
+                        {% if contributor.affiliation.homepage and contributor.affiliation.affiliationName %}
+                          - <a href="{{ contributor.affiliation.homepage }}" class="p-org org h-org h-card" rel="foaf:workplaceHomepage">{{ contributor.affiliation.affiliationName }}</a>
+                        {% elif contributor.affiliation.affiliationName %}
+                          - <span class="p-org org h-org h-card">{{ contributor.affiliation.affiliationName }}</span>
+                        {% endif %}
+                      </span>
+                    </dd>
+                  {% endfor %}
+								</dl>
+							</div>
 						</div>
-					</div>
 					
                     </div>
                     <div class="vl-col--3-12 vl-col--12-12--s vl-col--4-12--m vl-push--1-12 vl-push--reset--m" id="sideNav">

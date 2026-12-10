@@ -83,7 +83,7 @@
     <div id="main" itemprop="mainContentOfPage" role="main" tabindex="-1" class="vl-main-content">
       <div class="vl-layout vl-layout--wide">
         <div class="vl-grid">
-          <div class="vl-col--8-12 vl-col--12-12--s">
+          <div class="vl-col--9-12 vl-col--12-12--s">
             <div class="vl-region" id="introduction">
               <div class="vl-introduction vl-typography">
                {% block introduction %}
@@ -387,35 +387,46 @@
                 <a href="{{ data.metadata.documentroot }}/shacl/{{ data.metadata.filename }}-SHACL.ttl" target="_blank">{{ data.metadata.documentroot }}/shacl/{{ data.metadata.filename }}-SHACL.ttl</a></p>
                 {% endblock %}
             </div>
-			-->
-			
-			<div class="vl-region vl-region--no-space-top" id="auteursenmedewerkers">
-                <h2 class="vl-title--h2" aria-level="1" role="heading" id="h2_sotd">Auteurs en medewerkers</h2>
-			</div>  
-			
-			<div class="head" role="contentinfo" id="respecHeader">
-                <dl>
-                       {% for role, contributors in (contributors | default([], true) | groupby("role")) %}
-                          {% if role == "A" %}
-                            {% set authors = contributors|sort(attribute='last_name') %}
-                        {% if authors %}
-                          <dt>Auteurs</dt>
-                          {% for author in authors %}
-                          <dd inlist="" rel="foaf:maker" class="p-author h-card vcard">
-                              <span typeof="foaf:Person">
-                              <span class="p-name fn" property="foaf:lastName">{{ author.last_name }}</span>,
-                              <span class="p-name fn" property="foaf:firstName">{{ author.first_name }}</span>
-                              {% if author.affiliation.website and author.affiliation.name %}
-                              - <a href="{{ author.affiliation.website }}" class="p-org org h-org h-card" rel="foaf:workplaceHomepage">{{ author.affiliation.name }}</a>
-                              {% elif author.affiliation.name %}
-                              - <span class="p-org org h-org h-card">{{ author.affiliation.name }}</span>
-                              {% endif %}
-                							{% if author.email %}
-                               - <span class="ed_mailto"><a href="mailto:{{ author.email }}" rel="foaf:mbox" class="u-email email">{{ author.email }}</a></span>
-                              {% endif %}
-                              </span>
-                          </dd>
-                          {% endfor %}
+
+            <div class="vl-region vl-region--no-space-top" id="swagger">
+                <h2 class="vl-title--h2" aria-level="1" role="heading" id="h2_sotd">OpenAPI componenten</h2>
+                (niet normatief)
+                {% block swagger %}
+                <p>Dit bestand bevat de herbruikbare OpenAPI componenten gebaseerd op de klassen en eigenschappen van dit implementatiemodel:</p>
+                <p><a href="{{ data.metadata.documentroot }}/swagger/components.json" target="_blank">{{ data.metadata.documentroot }}/swagger/components.json</a></p>
+                {% endblock %}
+            </div>
+
+            <div class="vl-region vl-region--no-space-top" id="mappingext">
+                <h2 class="vl-title--h2" aria-level="1" role="heading" id="h2_sotd">Gebruikte (externe) terminologie</h2>
+                <p>Deze sectie geeft een overzicht hoe terminologie uit vocabularia is gebruikt in dit model.</p>
+                <p>Dit implementatiemodel steunt op termen uit deze eigen beheerde vocabularia:
+                  <ul>
+                    {% for ns in data.metadata.inDomainNamespaces %}
+                      <li><a href="{{ ns }}">{{ ns }}</a></li>
+                    {% endfor %}
+                  </ul>
+                </p>
+                <p>Externe terminologie, die buiten de eigen namespace {{ data.metadata.uridomain }} valt wordt opgelijst in onderstaande tabel met label,
+                zoals deze te vinden is in het model en de achterliggende URI.</p>
+                <p>Bij het hergebruik van externe terminologie worden de principes van de <a href="https://semiceu.github.io/style-guide/1.0.0/index.html" target="_blank">SEMIC Style Guide</a> gehanteerd.
+                Dat wil zeggen: men verklaart zich akkoord met de achterliggende definitie, labels en beperkingen geassocieerd met de
+                URI in de context van het implementatiemodel. De definities, labels en gebruiksnotas mogen dus niet in tegenspraak zijn met deze van de URI.</p>
+                <table class="definition external">
+                  <thead>
+                    <tr>
+                      <th>term</th>
+                      <th>URI</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% for entity in data.classes %}
+                      {% if entity.applicationProfileLabel[language] %}
+                        {% if entity.scope == "https://data.vlaanderen.be/id/concept/scope/External" %}
+                          <tr>
+                            <td><a href="#{{ entity.applicationProfileLabel[language] | generateAnchorTag() }}">{{ entity.applicationProfileLabel[language] }}</a></td>
+                            <td><b><code>{{ entity.id }}</code></b></td>
+                          </tr>
                         {% endif %}
                         {% for prop in entity.properties %}
                           {% if prop.scope == "https://data.vlaanderen.be/id/concept/scope/External" %}
@@ -524,7 +535,7 @@
             </div>
 
           </div>
-          <div class="vl-col--3-12 vl-col--12-12--s vl-col--4-12--m vl-push--1-12 vl-push--reset--m" id="sideNav">
+          <div class="vl-col--3-12 vl-col--12-12--s vl-col--3-12--m vl-push--1-12 vl-push--reset--m" id="sideNav">
               <nav class="vl-side-navigation vl-u-sticky vl-region vl-region" id="sideNav">
                   <div class="vl-side-navigation__content js-scrollspy">
                       <div class="vl-side-navigation__group">
@@ -585,6 +596,9 @@
   </div>
 
   <style>
+    .external {
+      line-break: anywhere;
+    }
     @media screen {  /* hide from IE3 */
       a[href]:hover { background: #ffa }
     }
@@ -596,16 +610,16 @@
     dt { font-weight: bold }
     pre, code { font-family: monospace } /* navigator 4 requires this */
     em {
-          font-style: italic;
+      font-style: italic;
     }
     img {
-       width: 100%;
+      width: 100%;
     }
     .vl-tooltip {
       max-width: 128rem;
     }
   </style>
-
+  
     <script src="https://data.vlaanderen.be/assets/dist/core.js"></script>
     <script src="https://data.vlaanderen.be/assets/dist/tooltip.js"></script>
 

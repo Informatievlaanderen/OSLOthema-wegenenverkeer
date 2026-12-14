@@ -1392,6 +1392,13 @@
   skos:definition "De modelnaam van een afsluiting."@nl;
   skos:prefLabel "Afsluiting modelnaam"@nl.
 
+<https://wegenenverkeer.data.vlaanderen.be/id/concept/KlAfsluitingModelnaam/resistor> a skos:Concept;
+<https://www.w3.org/ns/adms#status> <https://wegenenverkeer.data.vlaanderen.be/id/concept/KlAdmsStatus/ingebruik>;
+  skos:definition "Resistor"@nl;
+  skos:inScheme <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlAfsluitingModelnaam>;
+  skos:notation "resistor";
+  skos:prefLabel "Resistor"@nl;
+  skos:topConceptOf <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlAfsluitingModelnaam> .
 
 <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlAfsluitkraanMerk> a skos:ConceptScheme;
 <https://www.w3.org/ns/adms#status> <https://wegenenverkeer.data.vlaanderen.be/id/concept/KlAdmsStatus/ingebruik>;
@@ -42483,6 +42490,14 @@
   skos:inScheme <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlToegangspoortModelnaam>;
   skos:notation "terminus";
   skos:prefLabel "Terminus"@nl;
+  skos:topConceptOf <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlToegangspoortModelnaam> .
+
+<https://wegenenverkeer.data.vlaanderen.be/id/concept/KlToegangspoortModelnaam/resistor> a skos:Concept;
+<https://www.w3.org/ns/adms#status> <https://wegenenverkeer.data.vlaanderen.be/id/concept/KlAdmsStatus/ingebruik>;
+  skos:definition "Resistor"@nl;
+  skos:inScheme <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlToegangspoortModelnaam>;
+  skos:notation "resistor";
+  skos:prefLabel "Resistor"@nl;
   skos:topConceptOf <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlToegangspoortModelnaam> .
 
 <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlToegangspoortType> a skos:ConceptScheme;

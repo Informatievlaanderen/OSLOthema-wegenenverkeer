@@ -1379,6 +1379,13 @@
   skos:definition "Het merk van een afsluiting."@nl;
   skos:prefLabel "Afsluiting merk"@nl.
 
+<https://wegenenverkeer.data.vlaanderen.be/id/concept/KlAfsluitingMerk/kopal> a skos:Concept;
+<https://www.w3.org/ns/adms#status> <https://wegenenverkeer.data.vlaanderen.be/id/concept/KlAdmsStatus/ingebruik>;
+  skos:definition "Kopal"@nl;
+  skos:inScheme <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlAfsluitingMerk>;
+  skos:notation "kopal";
+  skos:prefLabel "Kopal"@nl;
+  skos:topConceptOf <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlAfsluitingMerk> .
 
 <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlAfsluitingModelnaam> a skos:ConceptScheme;
 <https://www.w3.org/ns/adms#status> <https://wegenenverkeer.data.vlaanderen.be/id/concept/KlAdmsStatus/ingebruik>;

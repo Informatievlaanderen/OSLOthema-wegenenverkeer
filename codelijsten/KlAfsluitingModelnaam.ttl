@@ -7,3 +7,11 @@
 <https://www.w3.org/ns/adms#status> <https://wegenenverkeer.data.vlaanderen.be/id/concept/KlAdmsStatus/ingebruik>;
   skos:definition "De modelnaam van een afsluiting."@nl;
   skos:prefLabel "Afsluiting modelnaam"@nl.
+
+<https://wegenenverkeer.data.vlaanderen.be/id/concept/KlAfsluitingModelnaam/resistor> a skos:Concept;
+<https://www.w3.org/ns/adms#status> <https://wegenenverkeer.data.vlaanderen.be/id/concept/KlAdmsStatus/ingebruik>;
+  skos:definition "Resistor"@nl;
+  skos:inScheme <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlAfsluitingModelnaam>;
+  skos:notation "resistor";
+  skos:prefLabel "Resistor"@nl;
+  skos:topConceptOf <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlAfsluitingModelnaam> .

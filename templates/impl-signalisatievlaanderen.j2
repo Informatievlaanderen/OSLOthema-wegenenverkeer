@@ -471,12 +471,14 @@
                 <p>Een herbruikbare SQLite database van alle OTL modellen is terug te vinden op: <a href="https://wegenenverkeer.data.dev-vlaanderen.be/doc/implementatiemodel/master/html/OTL.db" target="_blank">SQLite download</a></p>
                 {% endblock %}
             </div>
-
+	
+	<!--
             <div class="vl-region vl-region--no-space-top" id="auteursenmedewerkers">
                 <h2 class="vl-title--h2" aria-level="1" role="heading" id="h2_sotd">Auteurs en medewerkers</h2>
             </div>
-
-            <div class="head" role="contentinfo" id="respecHeader">
+	
+         
+			<div class="head" role="contentinfo" id="respecHeader">
                 <dl>
                   {% if ( ( data.stakeholders.authors | length > 0) ) %}
                     <dt>Auteurs</dt>
@@ -533,7 +535,7 @@
                   {% endfor %}
                 </dl>
             </div>
-
+-->
           </div>
           <div class="vl-col--3-12 vl-col--12-12--s vl-col--3-12--m vl-push--reset--m" id="sideNav">
               <nav class="vl-side-navigation vl-u-sticky vl-region vl-region" id="sideNav">
@@ -576,9 +578,11 @@
                               <li class="vl-side-navigation__item">
                                   <a href="mailto:TeamBim@verzendlijst.wegenenverkeer.be">Contacteer ons / feedback</a>
                               </li>
+							  <!--
                               <li class="vl-side-navigation__item">
                                   <a href="#auteursenmedewerkers">Auteurs en medewerkers</a>
                               </li>
+							  -->
                           </ul>
                       </div>
                   </div>

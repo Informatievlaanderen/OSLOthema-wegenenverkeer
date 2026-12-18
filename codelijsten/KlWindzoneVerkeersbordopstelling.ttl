@@ -1,0 +1,25 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlWindzoneVerkeersbordopstelling> a skos:ConceptScheme;
+<https://www.w3.org/ns/adms#status> <https://wegenenverkeer.data.vlaanderen.be/id/concept/KlAdmsStatus/ingebruik>;
+  skos:definition "De mogelijke opties voor de windzone van een verkeersbordopstelling."@nl;
+  skos:prefLabel "Windzones van een verkeersbordopstelling"@nl.
+
+<https://wegenenverkeer.data.vlaanderen.be/id/concept/KlWindzoneVerkeersbordopstelling/zone-1> a skos:Concept;
+<https://www.w3.org/ns/adms#status> <https://wegenenverkeer.data.vlaanderen.be/id/concept/KlAdmsStatus/ingebruik>;
+  skos:definition ""@nl;
+  skos:inScheme <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlWindzoneVerkeersbordopstelling>;
+  skos:notation "zone-1";
+  skos:prefLabel "zone 1"@nl;
+  skos:topConceptOf <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlWindzoneVerkeersbordopstelling> .
+
+<https://wegenenverkeer.data.vlaanderen.be/id/concept/KlWindzoneVerkeersbordopstelling/zone-2> a skos:Concept;
+<https://www.w3.org/ns/adms#status> <https://wegenenverkeer.data.vlaanderen.be/id/concept/KlAdmsStatus/ingebruik>;
+  skos:definition ""@nl;
+  skos:inScheme <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlWindzoneVerkeersbordopstelling>;
+  skos:notation "zone-2";
+  skos:prefLabel "zone 2"@nl;
+  skos:topConceptOf <https://wegenenverkeer.data.vlaanderen.be/id/conceptscheme/KlWindzoneVerkeersbordopstelling> .

@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - master
+      - test
     paths:
       - 'codelijsten/*.ttl'
   workflow_dispatch:
@@ -22,7 +23,7 @@ jobs:
           source-branch: ${{ github.ref_name }}
           source-dir: codelijsten
           target-repo: Informatievlaanderen/wegenenverkeer.data.vlaanderen.be
-          target-branch: prod
+          target-branch: ${{ github.ref_name == 'master' && 'prod' || 'test' }}
           target-file: config/dataset.json
           ssh-key: ${{ secrets.SYNC_DEPLOY_KEY }}
           all-ttl-dir: codelijsten/all
